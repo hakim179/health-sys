@@ -1,0 +1,4704 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Health System & PHC — بنك الأسئلة</title>
+<style>
+:root {
+  --bg: #0b1220;
+  --panel: #121a2b;
+  --panel-2: #172238;
+  --text: #eef4ff;
+  --muted: #aab8d4;
+  --line: rgba(255,255,255,.10);
+  --accent: #60a5fa;
+  --accent-2: #22c55e;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --card: rgba(255,255,255,.055);
+  --shadow: 0 20px 60px rgba(0,0,0,.28);
+  --radius: 20px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top right, rgba(96,165,250,.22), transparent 36%), radial-gradient(circle at bottom left, rgba(34,197,94,.12), transparent 30%), var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+}
+.container { width: min(1180px, calc(100% - 28px)); margin: 0 auto; }
+.hero { padding: 34px 0 20px; }
+.hero-card {
+  background: linear-gradient(135deg, rgba(255,255,255,.11), rgba(255,255,255,.045));
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+h1 { margin: 0; font-size: clamp(26px, 4vw, 46px); letter-spacing: -.03em; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin-top: 22px; }
+.stat { background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; }
+.stat b { display: block; font-size: 24px; }
+.stat span { color: var(--muted); font-size: 13px; }
+.toolbar { position: sticky; top: 0; z-index: 20; padding: 10px 0; background: rgba(11,18,32,.78); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.06); }
+.toolbar-inner { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tab-btn, .small-btn {
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.07);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: .18s transform, .18s background, .18s border-color;
+}
+.tab-btn:hover, .small-btn:hover { transform: translateY(-1px); background: rgba(255,255,255,.11); }
+.tab-btn.active { background: linear-gradient(135deg, var(--accent), #818cf8); border-color: transparent; color: #07111f; }
+.small-btn.danger { background: rgba(239,68,68,.14); border-color: rgba(239,68,68,.35); }
+.small-btn.success { background: rgba(34,197,94,.14); border-color: rgba(34,197,94,.35); }
+.controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.search {
+  width: min(360px, 100%);
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.08);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 11px 15px;
+  outline: none;
+}
+.search::placeholder { color: #8ea0c3; }
+.progress-wrap { height: 10px; background: rgba(255,255,255,.08); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+.progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .25s ease; }
+.section { display: none; padding: 24px 0 56px; }
+.section.active { display: block; }
+.section-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 8px 0 18px; }
+.section-title h2 { margin: 0; font-size: 28px; }
+.section-title p { margin: 0; color: var(--muted); }
+.questions { display: grid; gap: 16px; }
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.04));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 10px 32px rgba(0,0,0,.16);
+}
+.card-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px; background: rgba(255,255,255,.045); border-bottom: 1px solid var(--line); }
+.badge { display: inline-flex; gap: 6px; align-items: center; padding: 5px 10px; border-radius: 999px; background: rgba(96,165,250,.16); color: #bfdbfe; font-weight: 700; font-size: 13px; }
+.badge.wrong-badge { background: rgba(239,68,68,.16); color: #fecaca; }
+.status { font-weight: 800; font-size: 13px; color: var(--muted); }
+.status.correct { color: #86efac; }
+.status.wrong { color: #fca5a5; }
+.card-body { padding: 18px; }
+.q-block { display: grid; gap: 10px; margin-bottom: 14px; }
+.label { color: var(--muted); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+.en { direction: ltr; text-align: left; background: rgba(255,255,255,.055); border: 1px solid var(--line); border-radius: 16px; padding: 13px 14px; font-size: 16px; }
+.ar { direction: rtl; text-align: right; background: rgba(255,255,255,.035); border: 1px solid var(--line); border-radius: 16px; padding: 13px 14px; }
+.answer-box { border-radius: 16px; padding: 12px 14px; border: 1px solid var(--line); background: rgba(255,255,255,.055); }
+.answer-box.user-wrong { border-color: rgba(239,68,68,.45); background: rgba(239,68,68,.11); color: #fecaca; }
+.answer-box.correct-answer { border-color: rgba(34,197,94,.45); background: rgba(34,197,94,.11); color: #bbf7d0; }
+.options { display: grid; gap: 10px; margin: 16px 0; }
+.option {
+  width: 100%;
+  text-align: inherit;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+  border-radius: 16px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: .16s background, .16s transform, .16s border-color;
+  font: inherit;
+}
+.option:hover { transform: translateY(-1px); background: rgba(255,255,255,.10); }
+.option[disabled] { cursor: default; opacity: .92; transform: none; }
+.option.correct { border-color: rgba(34,197,94,.85); background: rgba(34,197,94,.18); }
+.option.wrong { border-color: rgba(239,68,68,.85); background: rgba(239,68,68,.16); }
+.option-letter { display: inline-flex; min-width: 34px; height: 34px; align-items: center; justify-content: center; border-radius: 999px; margin-left: 9px; background: rgba(255,255,255,.10); font-weight: 900; direction: ltr; }
+.option-main { display: inline; }
+.option-en { direction: ltr; unicode-bidi: isolate; }
+.meaning { display: block; margin-top: 5px; color: var(--muted); font-size: 14px; padding-inline-start: 45px; }
+.reveal { display: none; margin-top: 14px; border-radius: 18px; border: 1px solid rgba(96,165,250,.25); background: rgba(96,165,250,.08); padding: 14px; }
+.reveal.show { display: block; animation: fadeIn .22s ease; }
+.answer { font-weight: 900; color: #bfdbfe; margin-bottom: 8px; }
+.explanation { color: #dce8ff; }
+.card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.hidden { display: none !important; }
+.empty { text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 18px; padding: 22px; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 760px) {
+  .hero-card { padding: 20px; }
+  .toolbar-inner { align-items: stretch; }
+  .controls, .tabs { width: 100%; }
+  .search { width: 100%; }
+  .tab-btn, .small-btn { flex: 1; }
+  .card-header { align-items: flex-start; flex-direction: column; }
+  .section-title { display: block; }
+}
+@media print {
+  body { background: white; color: #111; }
+  .toolbar, .controls, .card-actions { display: none !important; }
+  .section { display: block !important; padding: 0; }
+  .hero-card, .card, .en, .ar, .reveal, .answer-box { box-shadow: none; background: white; color: #111; border-color: #ccc; }
+  .reveal { display: block; }
+  .option { color: #111; background: white; }
+}
+
+/* UI/UX upgrade */
+:root {
+  --bg: #070d19;
+  --panel: #0f1726;
+  --panel-2: #121d30;
+  --text: #f3f7ff;
+  --muted: #9fb0cc;
+  --line: rgba(255,255,255,.12);
+  --accent: #3b82f6;
+  --accent-strong: #2563eb;
+  --accent-2: #22c55e;
+  --danger: #ef4444;
+  --warning: #facc15;
+  --card: rgba(255,255,255,.06);
+  --shadow: 0 18px 46px rgba(0,0,0,.34);
+}
+body {
+  background:
+    radial-gradient(circle at top right, rgba(59,130,246,.12), transparent 32%),
+    radial-gradient(circle at bottom left, rgba(250,204,21,.055), transparent 26%),
+    var(--bg);
+}
+.hero-card {
+  background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.035));
+}
+.tab-btn.active, .small-btn.primary {
+  background: linear-gradient(135deg, var(--accent), #60a5fa);
+  border-color: transparent;
+  color: #061225;
+}
+.small-btn.warning {
+  background: rgba(250,204,21,.12);
+  border-color: rgba(250,204,21,.36);
+  color: #fde68a;
+}
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.045));
+  border-color: rgba(255,255,255,.14);
+}
+.card-header {
+  background: rgba(255,255,255,.055);
+}
+.q-block {
+  position: relative;
+}
+.en {
+  background: rgba(59,130,246,.105);
+  border-color: rgba(96,165,250,.28);
+  color: #edf5ff;
+  font-size: 17px;
+  line-height: 1.75;
+}
+.ar {
+  background: rgba(250,204,21,.075);
+  border-color: rgba(250,204,21,.22);
+  color: #fff7df;
+  font-size: 17px;
+  line-height: 1.85;
+}
+.option {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 16px;
+  min-height: 58px;
+  border-color: rgba(255,255,255,.15);
+  background: rgba(255,255,255,.065);
+}
+.option .meaning {
+  grid-column: 2 / 4;
+  padding-inline-start: 0;
+}
+.option.selected {
+  outline: 2px solid rgba(59,130,246,.42);
+}
+.option.correct {
+  border-color: rgba(34,197,94,.95);
+  background: rgba(34,197,94,.19);
+}
+.option.wrong {
+  border-color: rgba(239,68,68,.95);
+  background: rgba(239,68,68,.18);
+}
+.choice-mark {
+  width: 26px;
+  text-align: center;
+  font-size: 18px;
+}
+.option.correct .choice-mark::before { content: "✅"; }
+.option.wrong .choice-mark::before { content: "❌"; }
+.reveal {
+  border-color: rgba(59,130,246,.34);
+  background: linear-gradient(180deg, rgba(59,130,246,.13), rgba(59,130,246,.07));
+}
+.reveal .answer {
+  color: #dbeafe;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.reveal .answer::before {
+  content: "💡";
+}
+.mistakes-dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.dash-card {
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.06);
+  border-radius: 18px;
+  padding: 14px 16px;
+}
+.dash-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.dash-card b {
+  display: block;
+  font-size: 24px;
+}
+.dash-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.review-star {
+  border-color: rgba(250,204,21,.36);
+  background: rgba(250,204,21,.11);
+  color: #fde68a;
+}
+.review-star.active {
+  background: rgba(250,204,21,.22);
+  border-color: rgba(250,204,21,.65);
+}
+.map-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: none;
+  background: rgba(3,7,18,.62);
+  backdrop-filter: blur(8px);
+}
+.map-drawer.open {
+  display: block;
+}
+.map-panel {
+  width: min(440px, calc(100% - 24px));
+  height: calc(100vh - 24px);
+  margin: 12px;
+  margin-right: auto;
+  background: rgba(15,23,38,.98);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 16px;
+  overflow: auto;
+}
+.map-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.map-head h3 { margin: 0; font-size: 22px; }
+.map-head p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-left: 5px;
+  vertical-align: middle;
+  background: rgba(255,255,255,.22);
+}
+.dot.correct { background: #22c55e; }
+.dot.wrong { background: #ef4444; }
+.dot.current { background: #3b82f6; }
+.dot.saved-dot { background: #facc15; }
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+  gap: 8px;
+}
+.map-q {
+  height: 38px;
+  border: 1px solid rgba(255,255,255,.16);
+  color: var(--text);
+  background: rgba(255,255,255,.08);
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 800;
+  transition: transform .16s ease, border-color .16s ease, background .16s ease;
+}
+.map-q:hover {
+  transform: translateY(-1px);
+}
+.map-q.correct { background: rgba(34,197,94,.24); border-color: rgba(34,197,94,.65); }
+.map-q.wrong { background: rgba(239,68,68,.24); border-color: rgba(239,68,68,.65); }
+.map-q.current { background: rgba(59,130,246,.42); border-color: rgba(96,165,250,.95); box-shadow: 0 0 0 2px rgba(59,130,246,.24); }
+.map-q.saved { box-shadow: inset 0 -4px 0 rgba(250,204,21,.88); }
+.toast-wrap {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 100;
+  display: grid;
+  gap: 10px;
+  width: min(360px, calc(100% - 36px));
+}
+.toast {
+  border: 1px solid var(--line);
+  background: rgba(15,23,38,.98);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  border-radius: 16px;
+  padding: 12px 14px;
+  animation: toastIn .2s ease;
+}
+.toast.success { border-color: rgba(34,197,94,.45); }
+.toast.error { border-color: rgba(239,68,68,.48); }
+.toast.info { border-color: rgba(59,130,246,.48); }
+.toast.warning { border-color: rgba(250,204,21,.48); }
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 760px) {
+  .map-panel {
+    width: calc(100% - 18px);
+    margin: 9px;
+    height: calc(100vh - 18px);
+  }
+  .dash-actions .small-btn { flex: 1 1 100%; }
+  .option {
+    grid-template-columns: auto 1fr;
+  }
+  .choice-mark {
+    grid-column: 2;
+    justify-self: end;
+  }
+}
+
+
+.card.pulse { animation: pulseCard .9s ease; }
+@keyframes pulseCard {
+  0%, 100% { box-shadow: 0 10px 32px rgba(0,0,0,.16); }
+  50% { box-shadow: 0 0 0 3px rgba(59,130,246,.45), 0 18px 46px rgba(0,0,0,.34); }
+}
+
+
+/* Mobile-first polish requested: compact cards, smart toolbar, back-to-top */
+.toolbar {
+  transition: transform .24s ease, opacity .24s ease, box-shadow .24s ease;
+  will-change: transform;
+}
+.toolbar.toolbar-hidden {
+  transform: translateY(-112%);
+  opacity: .06;
+  pointer-events: none;
+}
+.back-top {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 75;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  border: 1px solid rgba(96,165,250,.34);
+  background: rgba(15,23,38,.86);
+  color: #dbeafe;
+  box-shadow: 0 10px 28px rgba(0,0,0,.28);
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease, background .18s ease;
+}
+.back-top.show {
+  opacity: .92;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.back-top:hover { background: rgba(59,130,246,.24); }
+
+@media (max-width: 760px) {
+  body { line-height: 1.55; background: var(--bg); }
+  .container { width: min(100% - 14px, 1180px); }
+  .hero { padding: 12px 0 8px; }
+  .hero-card { padding: 12px; border-radius: 18px; box-shadow: 0 10px 28px rgba(0,0,0,.22); }
+  h1 { font-size: 20px; line-height: 1.35; }
+  .stats { grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+  .stat { border-radius: 12px; padding: 8px 7px; min-height: 54px; }
+  .stat b { font-size: 17px; line-height: 1.1; }
+  .stat span { font-size: 10.5px; line-height: 1.25; }
+  .progress-wrap { height: 6px; margin-top: 8px; }
+
+  .toolbar { padding: 6px 0; background: rgba(7,13,25,.94); backdrop-filter: blur(12px); }
+  .toolbar-inner { display: grid; grid-template-columns: 1fr; gap: 6px; align-items: stretch; }
+  .tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    flex-wrap: nowrap;
+  }
+  .tab-btn {
+    flex: initial !important;
+    border-radius: 12px !important;
+    padding: 7px 5px !important;
+    min-height: 38px;
+    font-size: 11.5px;
+    line-height: 1.25;
+    white-space: normal;
+    text-align: center;
+  }
+  .controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    align-items: stretch;
+  }
+  .search {
+    grid-column: 1 / -1;
+    width: 100% !important;
+    border-radius: 12px;
+    padding: 8px 10px;
+    min-height: 38px;
+    font-size: 13px;
+  }
+  .small-btn {
+    flex: initial !important;
+    border-radius: 12px !important;
+    padding: 7px 5px !important;
+    min-height: 36px;
+    font-size: 11.5px;
+    line-height: 1.25;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .section { padding: 12px 0 42px; }
+  .section-title { margin: 2px 0 10px; }
+  .section-title h2 { font-size: 20px; line-height: 1.35; }
+  .section-title p { font-size: 12px; line-height: 1.5; }
+  .questions { gap: 10px; }
+  .card { border-radius: 15px; box-shadow: 0 8px 22px rgba(0,0,0,.16); }
+  .card-header {
+    padding: 8px 10px;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge { font-size: 11px; padding: 4px 8px; }
+  .status { font-size: 11px; }
+  .card-body { padding: 10px; }
+  .q-block { gap: 5px; margin-bottom: 8px; }
+  .label { font-size: 10.5px; letter-spacing: .02em; }
+  .en, .ar {
+    border-radius: 12px;
+    padding: 9px 10px;
+    font-size: 14.2px;
+    line-height: 1.55;
+  }
+  .ar { line-height: 1.7; }
+  .options { gap: 7px; margin: 9px 0; }
+  .option {
+    min-height: 48px;
+    border-radius: 13px;
+    padding: 9px 10px;
+    gap: 7px;
+    grid-template-columns: auto 1fr auto;
+  }
+  .option-letter {
+    min-width: 28px;
+    height: 28px;
+    margin-left: 5px;
+    font-size: 14px;
+  }
+  .option-en { font-size: 15px; line-height: 1.35; }
+  .meaning {
+    grid-column: 2 / 4;
+    font-size: 12.3px;
+    margin-top: 2px;
+    line-height: 1.45;
+    padding-inline-start: 0;
+  }
+  .choice-mark { width: 20px; font-size: 15px; }
+  .reveal { margin-top: 8px; border-radius: 13px; padding: 10px; font-size: 13.3px; line-height: 1.65; }
+  .answer { margin-bottom: 5px; }
+  .card-actions { gap: 5px; margin-top: 8px; }
+  .card-actions .small-btn { min-height: 34px; flex: 1 1 auto !important; }
+  .answer-box { border-radius: 12px; padding: 8px 9px; font-size: 13px; }
+  .mistakes-dashboard { grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 10px; }
+  .dash-card { padding: 9px; border-radius: 13px; }
+  .dash-card span { font-size: 10.5px; }
+  .dash-card b { font-size: 17px; }
+  .dash-actions { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .dash-actions .small-btn { flex: initial !important; min-height: 36px; font-size: 10.8px; }
+  .toast-wrap { right: 8px; left: 8px; bottom: 54px; width: auto; }
+  .toast { border-radius: 12px; padding: 9px 10px; font-size: 13px; }
+}
+
+@media (max-width: 390px) {
+  .tab-btn, .small-btn { font-size: 10.8px; padding-inline: 4px !important; }
+  .en, .ar { font-size: 13.7px; }
+  .option-en { font-size: 14.3px; }
+  .meaning { font-size: 11.8px; }
+}
+
+
+/* Flexible reset dialog */
+.reset-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(3, 7, 18, .72);
+  backdrop-filter: blur(8px);
+}
+.reset-overlay.show { display: flex; }
+.reset-dialog {
+  width: min(560px, 100%);
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(15,23,38,.98), rgba(17,24,39,.98));
+  color: var(--text);
+  box-shadow: 0 24px 70px rgba(0,0,0,.42);
+  padding: 18px;
+}
+.reset-dialog h3 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+.reset-dialog p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.reset-options {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 12px;
+}
+.reset-choice {
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 16px;
+  background: rgba(255,255,255,.055);
+  color: var(--text);
+  padding: 12px 13px;
+  text-align: right;
+  cursor: pointer;
+  font: inherit;
+  transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+.reset-choice:hover {
+  background: rgba(255,255,255,.085);
+  transform: translateY(-1px);
+}
+.reset-choice strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+.reset-choice span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.reset-choice.reset-all { border-color: rgba(239,68,68,.34); background: rgba(239,68,68,.10); }
+.reset-choice.reset-exam { border-color: rgba(59,130,246,.36); background: rgba(59,130,246,.10); }
+.reset-choice.reset-mistakes { border-color: rgba(250,204,21,.36); background: rgba(250,204,21,.09); }
+.reset-dialog-footer {
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+}
+body.dialog-open { overflow: hidden; }
+@media (max-width: 760px) {
+  .reset-overlay { align-items: flex-end; padding: 10px; }
+  .reset-dialog { border-radius: 18px; padding: 14px; }
+  .reset-dialog h3 { font-size: 18px; }
+  .reset-dialog p { font-size: 12.5px; }
+  .reset-options { gap: 8px; margin: 12px 0 10px; }
+  .reset-choice { border-radius: 13px; padding: 10px 11px; }
+  .reset-choice strong { font-size: 13.5px; }
+  .reset-choice span { font-size: 11.5px; }
+}
+
+
+.multiline { white-space: pre-line; }
+.chapter-meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; direction: rtl; }
+#chapterFilter { max-width: 100%; width: auto; }
+#chapterFilter option { background: var(--panel); color: var(--text); }
+@media(max-width:760px){#chapterFilter { grid-column: 1/-1; width:100%; }}
+/* On-demand translations: independent of answer and explanation visibility. */
+.card:not(.translations-visible) .translation-only { display: none !important; }
+.translation-toggle { justify-self: start; margin-bottom: 8px; color: #fde68a; border-color: rgba(250,204,21,.28); }
+.translation-toggle[aria-expanded="true"] { background: rgba(250,204,21,.12); }
+.answer-translation { display: block; direction: rtl; text-align: right; margin-top: 4px; }
+@media print { .translation-toggle { display: none !important; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="container">
+    <div class="hero-card">
+      <h1>Health System & PHC — بنك الأسئلة</h1>
+      <div class="stats" aria-label="Exam statistics">
+        <div class="stat"><b id="totalCount">0</b><span>إجمالي الأسئلة</span></div>
+        <div class="stat"><b id="essayTotal">0</b><span>مقالي</span></div>
+        <div class="stat"><b id="mcqTotal">0</b><span>اختيار من متعدد</span></div>
+        <div class="stat"><b id="wrongBox">0</b><span>أسئلة أخطأت فيها</span></div>
+        <div class="stat"><b id="savedBox">0</b><span>محفوظة للمراجعة</span></div>
+        <div class="stat"><b id="scoreBox">0 / 0</b><span>درجتك في الاختياري</span></div>
+      </div>
+      <div class="progress-wrap" title="نسبة إنجاز المقالي والاختياري"><div class="progress-bar" id="progressBar"></div></div>
+    </div>
+  </div>
+</header>
+<nav class="toolbar">
+  <div class="container toolbar-inner">
+    <div class="tabs" role="tablist" aria-label="Question type tabs">
+      <button class="tab-btn active" data-tab="mcq" role="tab">اختيار من متعدد</button>
+      <button class="tab-btn" data-tab="essay" role="tab">مقالي</button>
+      <button class="tab-btn" data-tab="mistakes" role="tab">أسئلة أخطأت فيها</button>
+      <button class="tab-btn" data-tab="saved" role="tab">أسئلة محفوظة للمراجعة</button>
+    </div>
+    <div class="controls">
+      <select id="chapterFilter" class="search" aria-label="اختر المحاضرة"><option value="">كل الصفحات</option><option value="1">صفحة 1 — Health System</option><option value="2">صفحة 2 — Important Essay Questions</option><option value="3">صفحة 3 — Health System Goals & Functions</option><option value="4">صفحة 4 — Health Service Providers in Egypt</option><option value="5">صفحة 5 — Primary Health Care (PHC)</option></select><input class="search" id="searchBox" type="search" placeholder="ابحث برقم السؤال أو كلمة من السؤال..." />
+      <button class="small-btn primary" id="mapBtn">خريطة الأسئلة</button>
+      <button class="small-btn" id="shuffleBtn">لخبط ترتيب الأسئلة</button>
+      <button class="small-btn" id="showAllBtn">إظهار كل الإجابات</button>
+      <button class="small-btn danger" id="resetBtn">إعادة المحاولة</button>
+    </div>
+  </div>
+</nav>
+<main class="container">
+  <section id="mcq" class="section active" aria-labelledby="mcqTitle">
+    <div class="section-title"><div><h2 id="mcqTitle">أسئلة الاختيار من متعدد</h2><p>اختر إجابة واحدة، وبعدها ستظهر الإجابة الصحيحة والشرح.</p></div><p id="mcqCount"></p></div>
+    <div class="questions" id="mcqList"></div>
+  </section>
+  <section id="essay" class="section" aria-labelledby="essayTitle">
+    <div class="section-title"><div><h2 id="essayTitle">الأسئلة المقالية</h2><p>حاول الإجابة بنفسك ثم أظهر الإجابة النموذجية، واضغط إظهار الترجمة عند الحاجة، وعلّم السؤال كمُراجع.</p></div><p id="essayCount"></p></div>
+    <div class="questions" id="essayList"></div>
+  </section>
+  <section id="mistakes" class="section" aria-labelledby="mistakesTitle">
+    <div class="section-title"><div><h2 id="mistakesTitle">أسئلة أخطأت فيها</h2><p>أي سؤال تختاره بإجابة خاطئة سيظهر هنا تلقائيًا مع إجابتك، والإجابة الصح، والشرح.</p></div><p id="mistakesCount"></p></div>
+    <div class="mistakes-dashboard" id="mistakesDashboard">
+      <div class="dash-card"><span>عدد الأسئلة الغلط</span><b id="dashWrongCount">0</b></div>
+      <div class="dash-card"><span>آخر سؤال غلط</span><b id="dashLastWrong">لا يوجد</b></div>
+      <div class="dash-actions">
+        <button class="small-btn primary" id="reviewMistakesBtn">راجع الأخطاء الآن</button>
+        <button class="small-btn warning" id="testMistakesBtn">اختبرني في الأخطاء فقط</button>
+        <button class="small-btn danger" id="clearMasteredBtn">مسح الأخطاء المتقنة</button>
+      </div>
+    </div>
+    <div class="questions" id="mistakesList"></div>
+  </section>
+  <section id="saved" class="section" aria-labelledby="savedTitle">
+    <div class="section-title"><div><h2 id="savedTitle">أسئلة محفوظة للمراجعة</h2><p>أي سؤال تضغط عليه “أضف إلى المراجعة” سيظهر هنا للرجوع إليه لاحقًا.</p></div><p id="savedCount"></p></div>
+    <div class="questions" id="savedList"></div>
+  </section>
+</main>
+<aside class="map-drawer" id="mapDrawer" aria-hidden="true">
+  <div class="map-panel">
+    <div class="map-head">
+      <div>
+        <h3>خريطة الأسئلة</h3>
+        <p>اضغط على رقم السؤال للانتقال إليه مباشرة.</p>
+      </div>
+      <button class="small-btn" id="closeMapBtn">إغلاق</button>
+    </div>
+    <div class="map-legend">
+      <span><i class="dot correct"></i> صح</span>
+      <span><i class="dot wrong"></i> غلط</span>
+      <span><i class="dot empty-dot"></i> لم يُجب</span>
+      <span><i class="dot current"></i> السؤال الحالي</span>
+      <span><i class="dot saved-dot"></i> محفوظ</span>
+    </div>
+    <div class="map-grid" id="mapGrid"></div>
+  </div>
+</aside>
+<button class="back-top" id="backTopBtn" type="button" aria-label="الرجوع إلى أعلى الصفحة" title="أعلى">↑</button>
+
+<div class="reset-overlay" id="resetOverlay" aria-hidden="true">
+  <div class="reset-dialog" role="dialog" aria-modal="true" aria-labelledby="resetDialogTitle">
+    <h3 id="resetDialogTitle">إعادة المحاولة</h3>
+    <p>اختار اللي عايز تعمله بالضبط عشان الأسئلة المحفوظة أو أسئلة الأخطاء ما تروحش منك بالغلط.</p>
+    <div class="reset-options">
+      <button class="reset-choice reset-exam" type="button" data-reset-action="exam-only">
+        <strong>إعادة الاختبار فقط</strong>
+        <span>يمسح إجاباتك والدرجة والتقدم، مع الحفاظ على أسئلة المراجعة المحفوظة.</span>
+      </button>
+      <button class="reset-choice reset-mistakes" type="button" data-reset-action="mistakes-only">
+        <strong>مسح أسئلة أخطأت فيها فقط</strong>
+        <span>يزيل الأسئلة من تبويب الأخطاء، مع بقاء أسئلة المراجعة المحفوظة كما هي.</span>
+      </button>
+      <button class="reset-choice reset-all" type="button" data-reset-action="all">
+        <strong>مسح كل شيء والبدء من جديد</strong>
+        <span>يمسح الإجابات، الأخطاء، والأسئلة المحفوظة للمراجعة.</span>
+      </button>
+    </div>
+    <div class="reset-dialog-footer">
+      <button class="small-btn" id="closeResetDialog" type="button">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+<script>
+const QUESTIONS = [
+  {
+    "id": 1,
+    "type": "essay",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 1,
+    "difficulty": "سهل",
+    "english": "Define the health system.",
+    "arabic": "عرّف النظام الصحي.",
+    "answerText": "The health system is the organized way in which health services are provided to people.",
+    "answerArabic": "النظام الصحي هو الطريقة المنظمة التي يتم من خلالها تقديم الخدمات الصحية للناس."
+  },
+  {
+    "id": 2,
+    "type": "essay",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 2,
+    "difficulty": "سهل",
+    "english": "Enumerate the four types of health care.",
+    "arabic": "عدّد الأنواع الأربعة للرعاية الصحية.",
+    "answerText": "1. Preventive care.\n2. Curative care.\n3. Rehabilitative care.\n4. Palliative care.",
+    "answerArabic": "1. الرعاية الوقائية.\n2. العلاجية.\n3. التأهيلية.\n4. التلطيفية."
+  },
+  {
+    "id": 3,
+    "type": "essay",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 3,
+    "difficulty": "سهل",
+    "english": "Mention the services provided by preventive care.",
+    "arabic": "اذكر الخدمات التي تقدمها الرعاية الوقائية.",
+    "answerText": "1. Vaccination and immunization.\n2. Health education and awareness.\n3. Screening and early detection.",
+    "answerArabic": "التطعيمات والتحصين، والتثقيف والتوعية الصحية، والفحص والكشف المبكر."
+  },
+  {
+    "id": 4,
+    "type": "essay",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 4,
+    "difficulty": "سهل",
+    "english": "Enumerate the three levels of health care.",
+    "arabic": "عدّد المستويات الثلاثة للرعاية الصحية.",
+    "answerText": "1. Primary health care.\n2. Secondary health care.\n3. Tertiary health care.",
+    "answerArabic": "الرعاية الصحية الأولية والثانوية والثالثية."
+  },
+  {
+    "id": 5,
+    "type": "essay",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 5,
+    "difficulty": "متوسط",
+    "english": "Explain curative care and mention its services.",
+    "arabic": "اشرح الرعاية العلاجية واذكر خدماتها.",
+    "answerText": "Curative care focuses on diagnosing and treating diseases after they occur. Its services include medical consultations, drug treatment, surgical operations, hospital admission, and follow-up.",
+    "answerArabic": "تركز الرعاية العلاجية على تشخيص الأمراض وعلاجها بعد حدوثها، وتشمل الكشف الطبي والعلاج بالأدوية والعمليات الجراحية ودخول المستشفيات والمتابعة."
+  },
+  {
+    "id": 6,
+    "type": "essay",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 6,
+    "difficulty": "متوسط",
+    "english": "Explain rehabilitative care with examples.",
+    "arabic": "اشرح الرعاية التأهيلية مع ذكر أمثلة.",
+    "answerText": "Rehabilitative care aims to restore physical, mental, or functional abilities after illness or injury. Examples include physiotherapy, occupational therapy, speech therapy, and post-stroke rehabilitation.",
+    "answerArabic": "تهدف إلى استعادة القدرات الجسدية أو العقلية أو الوظيفية بعد المرض أو الإصابة، مثل العلاج الطبيعي والوظيفي والتخاطب والتأهيل بعد السكتة الدماغية."
+  },
+  {
+    "id": 7,
+    "type": "essay",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 7,
+    "difficulty": "متوسط",
+    "english": "Explain palliative care and its main services.",
+    "arabic": "اشرح الرعاية التلطيفية وخدماتها الرئيسية.",
+    "answerText": "Palliative care aims to relieve pain and improve quality of life for patients with chronic or terminal illnesses. It includes pain management, symptom control, psychological support, and end-of-life care.",
+    "answerArabic": "تهدف إلى تخفيف الألم وتحسين جودة حياة المصابين بالأمراض المزمنة أو المهددة للحياة، وتشمل السيطرة على الألم والأعراض والدعم النفسي والرعاية في نهاية الحياة."
+  },
+  {
+    "id": 8,
+    "type": "essay",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 8,
+    "difficulty": "متوسط",
+    "english": "Enumerate the three healthcare sectors and mention their funding sources.",
+    "arabic": "عدّد قطاعات الرعاية الصحية الثلاثة واذكر مصادر تمويلها.",
+    "answerText": "Public sector: Government funding.\nPrivate sector: Fees, insurance, and direct payments.\nNGO sector: Donations and community contributions.",
+    "answerArabic": "الحكومي: التمويل الحكومي.\nالخاص: الرسوم والتأمين والدفع المباشر.\nالأهلي: التبرعات والمساهمات المجتمعية."
+  },
+  {
+    "id": 9,
+    "type": "essay",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 9,
+    "difficulty": "صعب",
+    "english": "Compare primary, secondary, and tertiary health care.",
+    "arabic": "قارن بين الرعاية الصحية الأولية والثانوية والثالثية.",
+    "answerText": "Primary: prevention and basic care; direct access; lowest cost; e.g., flu.\nSecondary: specialized care; usually after referral; moderate cost; e.g., appendicitis.\nTertiary: advanced care; referral for complex cases; highest cost; e.g., organ transplantation.",
+    "answerArabic": "الأولية: الوقاية والرعاية الأساسية، دخول مباشر، أقل تكلفة، مثل الإنفلونزا.\nالثانوية: رعاية تخصصية، بالإحالة عادة، تكلفة متوسطة، مثل التهاب الزائدة.\nالثالثية: رعاية متقدمة، إحالة الحالات المعقدة، أعلى تكلفة، مثل زراعة الأعضاء."
+  },
+  {
+    "id": 10,
+    "type": "essay",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 10,
+    "difficulty": "صعب",
+    "english": "A patient undergoes advanced cardiac surgery in a private hospital. Identify the type, level, and sector of care.",
+    "arabic": "أجرى مريض جراحة قلب متقدمة في مستشفى خاص. حدد نوع الرعاية ومستواها والقطاع الذي يقدمها.",
+    "answerText": "Type: Curative care, because it treats an existing disease.\nLevel: Tertiary care, because it requires advanced specialized surgery.\nSector: Private sector, because the hospital is privately owned.",
+    "answerArabic": "النوع: علاجية لأنها تعالج مرضًا موجودًا.\nالمستوى: ثالثية لأنها تحتاج جراحة متقدمة.\nالقطاع: خاص لأن المستشفى مملوك للقطاع الخاص."
+  },
+  {
+    "id": 11,
+    "type": "mcq",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 1,
+    "difficulty": "سهل",
+    "english": "Which type of care includes vaccination?",
+    "arabic": "ما نوع الرعاية الذي يشمل التطعيمات؟",
+    "correct": "A",
+    "explanation": "التطعيمات هدفها الوقاية من الأمراض قبل الإصابة بها.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Preventive care",
+        "meaning": "الرعاية الوقائية"
+      },
+      {
+        "letter": "B",
+        "text": "Curative care",
+        "meaning": "الرعاية العلاجية"
+      },
+      {
+        "letter": "C",
+        "text": "Rehabilitative care",
+        "meaning": "الرعاية التأهيلية"
+      },
+      {
+        "letter": "D",
+        "text": "Palliative care",
+        "meaning": "الرعاية التلطيفية"
+      }
+    ],
+    "answerText": "A) Preventive care — الرعاية الوقائية"
+  },
+  {
+    "id": 12,
+    "type": "mcq",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 2,
+    "difficulty": "سهل",
+    "english": "Which type of care focuses on treating existing diseases?",
+    "arabic": "ما نوع الرعاية الذي يركز على علاج الأمراض الموجودة بالفعل؟",
+    "correct": "C",
+    "explanation": "الرعاية العلاجية تهتم بتشخيص المرض وعلاجه بعد حدوثه.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Rehabilitative care",
+        "meaning": "الرعاية التأهيلية"
+      },
+      {
+        "letter": "B",
+        "text": "Palliative care",
+        "meaning": "الرعاية التلطيفية"
+      },
+      {
+        "letter": "C",
+        "text": "Curative care",
+        "meaning": "الرعاية العلاجية"
+      },
+      {
+        "letter": "D",
+        "text": "Preventive care",
+        "meaning": "الرعاية الوقائية"
+      }
+    ],
+    "answerText": "C) Curative care — الرعاية العلاجية"
+  },
+  {
+    "id": 13,
+    "type": "mcq",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 3,
+    "difficulty": "سهل",
+    "english": "Speech therapy is an example of:",
+    "arabic": "علاج النطق والتخاطب مثال على:",
+    "correct": "B",
+    "explanation": "لأنه يساعد المريض على استعادة قدراته الوظيفية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Preventive care",
+        "meaning": "الرعاية الوقائية"
+      },
+      {
+        "letter": "B",
+        "text": "Rehabilitative care",
+        "meaning": "الرعاية التأهيلية"
+      },
+      {
+        "letter": "C",
+        "text": "Palliative care",
+        "meaning": "الرعاية التلطيفية"
+      },
+      {
+        "letter": "D",
+        "text": "Curative care",
+        "meaning": "الرعاية العلاجية"
+      }
+    ],
+    "answerText": "B) Rehabilitative care — الرعاية التأهيلية"
+  },
+  {
+    "id": 14,
+    "type": "mcq",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 4,
+    "difficulty": "سهل",
+    "english": "Which level is usually the first point of contact?",
+    "arabic": "أي مستوى يعتبر عادةً نقطة الاتصال الأولى؟",
+    "correct": "D",
+    "explanation": "الرعاية الأولية هي المستوى الأساسي الذي يتعامل معه المريض أولًا في الحالات العادية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Tertiary care",
+        "meaning": "الرعاية الثالثية"
+      },
+      {
+        "letter": "B",
+        "text": "Advanced care",
+        "meaning": "الرعاية المتقدمة"
+      },
+      {
+        "letter": "C",
+        "text": "Secondary care",
+        "meaning": "الرعاية الثانوية"
+      },
+      {
+        "letter": "D",
+        "text": "Primary care",
+        "meaning": "الرعاية الأولية"
+      }
+    ],
+    "answerText": "D) Primary care — الرعاية الأولية"
+  },
+  {
+    "id": 15,
+    "type": "mcq",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 5,
+    "difficulty": "سهل",
+    "english": "Which sector is mainly funded by donations?",
+    "arabic": "أي قطاع يعتمد بصورة أساسية على التبرعات؟",
+    "correct": "A",
+    "explanation": "المنظمات الأهلية والتطوعية تعتمد على التبرعات والمساهمات المجتمعية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "NGO sector",
+        "meaning": "القطاع الأهلي"
+      },
+      {
+        "letter": "B",
+        "text": "Public sector",
+        "meaning": "القطاع الحكومي"
+      },
+      {
+        "letter": "C",
+        "text": "Private sector",
+        "meaning": "القطاع الخاص"
+      },
+      {
+        "letter": "D",
+        "text": "Commercial sector",
+        "meaning": "القطاع التجاري"
+      }
+    ],
+    "answerText": "A) NGO sector — القطاع الأهلي"
+  },
+  {
+    "id": 16,
+    "type": "mcq",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 6,
+    "difficulty": "سهل",
+    "english": "What is the abbreviation of the Ministry of Health and Population?",
+    "arabic": "ما اختصار وزارة الصحة والسكان؟",
+    "correct": "C",
+    "explanation": "اختصار Ministry of Health and Population هو MOHP.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "MCH",
+        "meaning": "صحة الأم والطفل"
+      },
+      {
+        "letter": "B",
+        "text": "PHC",
+        "meaning": "الرعاية الصحية الأولية"
+      },
+      {
+        "letter": "C",
+        "text": "MOHP",
+        "meaning": "وزارة الصحة والسكان"
+      },
+      {
+        "letter": "D",
+        "text": "NGO",
+        "meaning": "منظمة غير حكومية"
+      }
+    ],
+    "answerText": "C) MOHP — وزارة الصحة والسكان"
+  },
+  {
+    "id": 17,
+    "type": "mcq",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 7,
+    "difficulty": "متوسط",
+    "english": "Which service is most closely associated with secondary care?",
+    "arabic": "أي خدمة ترتبط بصورة أكبر بالرعاية الثانوية؟",
+    "correct": "B",
+    "explanation": "الرعاية الثانوية تقدم الخدمات التخصصية التي تتجاوز الرعاية الأساسية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Routine vaccination",
+        "meaning": "التطعيمات الروتينية"
+      },
+      {
+        "letter": "B",
+        "text": "Specialist consultation",
+        "meaning": "الكشف لدى أخصائي"
+      },
+      {
+        "letter": "C",
+        "text": "Organ transplantation",
+        "meaning": "زراعة الأعضاء"
+      },
+      {
+        "letter": "D",
+        "text": "Community health education",
+        "meaning": "التثقيف الصحي المجتمعي"
+      }
+    ],
+    "answerText": "B) Specialist consultation — الكشف لدى أخصائي"
+  },
+  {
+    "id": 18,
+    "type": "mcq",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 8,
+    "difficulty": "متوسط",
+    "english": "Which is a typical example of a tertiary care service?",
+    "arabic": "أي مما يلي مثال معتاد على الرعاية الثالثية؟",
+    "correct": "D",
+    "explanation": "جراحات المخ والأعصاب المتقدمة تحتاج إمكانيات عالية وتخصصات دقيقة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Routine blood pressure follow-up",
+        "meaning": "متابعة ضغط الدم الروتينية"
+      },
+      {
+        "letter": "B",
+        "text": "Basic antenatal care",
+        "meaning": "المتابعة الأساسية للحمل"
+      },
+      {
+        "letter": "C",
+        "text": "Routine treatment of influenza",
+        "meaning": "العلاج المعتاد للإنفلونزا"
+      },
+      {
+        "letter": "D",
+        "text": "Advanced neurosurgery",
+        "meaning": "جراحة المخ والأعصاب المتقدمة"
+      }
+    ],
+    "answerText": "D) Advanced neurosurgery — جراحة المخ والأعصاب المتقدمة"
+  },
+  {
+    "id": 19,
+    "type": "mcq",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 9,
+    "difficulty": "متوسط",
+    "english": "Which statement best describes palliative care?",
+    "arabic": "أي عبارة تصف الرعاية التلطيفية بصورة أفضل؟",
+    "correct": "A",
+    "explanation": "الهدف الأساسي هو تخفيف المعاناة وليس بالضرورة الشفاء من المرض.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "It relieves suffering and improves quality of life.",
+        "meaning": "تخفف المعاناة وتحسن جودة الحياة."
+      },
+      {
+        "letter": "B",
+        "text": "It detects diseases before symptoms appear.",
+        "meaning": "تكتشف الأمراض قبل ظهور الأعراض."
+      },
+      {
+        "letter": "C",
+        "text": "It restores abilities after an injury.",
+        "meaning": "تستعيد القدرات بعد الإصابة."
+      },
+      {
+        "letter": "D",
+        "text": "It diagnoses and treats existing diseases.",
+        "meaning": "تشخص الأمراض الموجودة وتعالجها."
+      }
+    ],
+    "answerText": "A) It relieves suffering and improves quality of life. — تخفف المعاناة وتحسن جودة الحياة."
+  },
+  {
+    "id": 20,
+    "type": "mcq",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 10,
+    "difficulty": "متوسط",
+    "english": "Which facility is most closely associated with rehabilitative care?",
+    "arabic": "أي منشأة ترتبط بشكل أكبر بالرعاية التأهيلية؟",
+    "correct": "C",
+    "explanation": "العلاج الطبيعي يساعد المرضى على استعادة الحركة والقدرات الوظيفية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Vaccination center",
+        "meaning": "مركز التطعيمات"
+      },
+      {
+        "letter": "B",
+        "text": "General outpatient clinic",
+        "meaning": "عيادة خارجية عامة"
+      },
+      {
+        "letter": "C",
+        "text": "Physical therapy center",
+        "meaning": "مركز العلاج الطبيعي"
+      },
+      {
+        "letter": "D",
+        "text": "Maternal health center",
+        "meaning": "مركز صحة الأم"
+      }
+    ],
+    "answerText": "C) Physical therapy center — مركز العلاج الطبيعي"
+  },
+  {
+    "id": 21,
+    "type": "mcq",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 11,
+    "difficulty": "متوسط",
+    "english": "Which sector is typically owned by individuals or companies?",
+    "arabic": "أي قطاع يكون عادةً مملوكًا لأفراد أو شركات؟",
+    "correct": "B",
+    "explanation": "الملكية الفردية أو ملكية الشركات من الخصائص الرئيسية للقطاع الخاص.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Public sector",
+        "meaning": "القطاع الحكومي"
+      },
+      {
+        "letter": "B",
+        "text": "Private sector",
+        "meaning": "القطاع الخاص"
+      },
+      {
+        "letter": "C",
+        "text": "Voluntary sector",
+        "meaning": "القطاع التطوعي"
+      },
+      {
+        "letter": "D",
+        "text": "Charitable sector",
+        "meaning": "القطاع الخيري"
+      }
+    ],
+    "answerText": "B) Private sector — القطاع الخاص"
+  },
+  {
+    "id": 22,
+    "type": "mcq",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 12,
+    "difficulty": "متوسط",
+    "english": "What generally happens to cost and technology from primary to tertiary care?",
+    "arabic": "ماذا يحدث عادةً للتكلفة والتكنولوجيا عند الانتقال من الرعاية الأولية إلى الثالثية؟",
+    "correct": "D",
+    "explanation": "الحالات الأكثر تعقيدًا تحتاج تكنولوجيا وموارد متقدمة وتكلفة أعلى نسبيًا.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Both decrease.",
+        "meaning": "كلاهما ينخفض."
+      },
+      {
+        "letter": "B",
+        "text": "Cost decreases and technology increases.",
+        "meaning": "التكلفة تنخفض والتكنولوجيا تزيد."
+      },
+      {
+        "letter": "C",
+        "text": "Cost increases and technology decreases.",
+        "meaning": "التكلفة تزيد والتكنولوجيا تنخفض."
+      },
+      {
+        "letter": "D",
+        "text": "Both increase.",
+        "meaning": "كلاهما يزيد."
+      }
+    ],
+    "answerText": "D) Both increase. — كلاهما يزيد."
+  },
+  {
+    "id": 23,
+    "type": "mcq",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 13,
+    "difficulty": "صعب",
+    "english": "A patient receives medication to control pain caused by advanced cancer. What is the main type of care?",
+    "arabic": "يتلقى مريض أدوية للسيطرة على الألم الناتج عن سرطان متقدم. ما نوع الرعاية الأساسي هنا؟",
+    "correct": "A",
+    "explanation": "الهدف المحدد في السؤال تخفيف الألم، وليس علاج السرطان نفسه.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Palliative care",
+        "meaning": "الرعاية التلطيفية"
+      },
+      {
+        "letter": "B",
+        "text": "Preventive care",
+        "meaning": "الرعاية الوقائية"
+      },
+      {
+        "letter": "C",
+        "text": "Curative care",
+        "meaning": "الرعاية العلاجية"
+      },
+      {
+        "letter": "D",
+        "text": "Rehabilitative care",
+        "meaning": "الرعاية التأهيلية"
+      }
+    ],
+    "answerText": "A) Palliative care — الرعاية التلطيفية"
+  },
+  {
+    "id": 24,
+    "type": "mcq",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 14,
+    "difficulty": "صعب",
+    "english": "A patient with uncomplicated appendicitis undergoes surgery in a governmental central hospital. Which classification is most appropriate?",
+    "arabic": "أجرى مريض يعاني من التهاب الزائدة غير المعقد عملية في مستشفى مركزي حكومي. ما التصنيف الأنسب؟",
+    "correct": "C",
+    "explanation": "العملية تعالج مرضًا موجودًا، وهي مثال على الرعاية الثانوية في المحاضرة، والمستشفى حكومي.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Preventive, primary, public",
+        "meaning": "وقائية، أولية، حكومي"
+      },
+      {
+        "letter": "B",
+        "text": "Curative, tertiary, private",
+        "meaning": "علاجية، ثالثية، خاص"
+      },
+      {
+        "letter": "C",
+        "text": "Curative, secondary, public",
+        "meaning": "علاجية، ثانوية، حكومي"
+      },
+      {
+        "letter": "D",
+        "text": "Rehabilitative, secondary, public",
+        "meaning": "تأهيلية، ثانوية، حكومي"
+      }
+    ],
+    "answerText": "C) Curative, secondary, public — علاجية، ثانوية، حكومي"
+  },
+  {
+    "id": 25,
+    "type": "mcq",
+    "chapter": 1,
+    "chapterTitle": "Health System",
+    "number": 15,
+    "difficulty": "صعب",
+    "english": "Which statement correctly describes healthcare sectors?",
+    "arabic": "أي عبارة تصف قطاعات الرعاية الصحية بصورة صحيحة؟",
+    "correct": "B",
+    "explanation": "الفرد ممكن يحصل على التطعيمات من القطاع الحكومي والعلاج من الخاص والدعم من الأهلي.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Patients must use only the public sector.",
+        "meaning": "يجب على المرضى استخدام القطاع الحكومي فقط."
+      },
+      {
+        "letter": "B",
+        "text": "Patients may receive care from several sectors.",
+        "meaning": "يمكن للمرضى تلقي الرعاية من عدة قطاعات."
+      },
+      {
+        "letter": "C",
+        "text": "Patients must use only one private provider.",
+        "meaning": "يجب استخدام مقدم خدمة خاص واحد فقط."
+      },
+      {
+        "letter": "D",
+        "text": "Patients receive all services from NGOs.",
+        "meaning": "يتلقى المرضى كل الخدمات من المنظمات الأهلية."
+      }
+    ],
+    "answerText": "B) Patients may receive care from several sectors. — يمكن للمرضى تلقي الرعاية من عدة قطاعات."
+  },
+  {
+    "id": 26,
+    "type": "essay",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 1,
+    "difficulty": "سهل",
+    "english": "Enumerate the eight components of PHC.",
+    "arabic": "عدّد المكونات الثمانية للرعاية الصحية الأولية.",
+    "answerText": "1. Health education.\n2. Nutrition and food supply.\n3. Maternal and child health (MCH).\n4. Immunization.\n5. Clean water and sanitation.\n6. Prevention and control of endemic diseases.\n7. Appropriate treatment of common diseases.\n8. Provision of essential medicines.",
+    "answerArabic": "1. التثقيف الصحي.\n2. التغذية والإمداد الغذائي.\n3. صحة الأم والطفل.\n4. التطعيمات والتحصين.\n5. المياه النظيفة والإصحاح البيئي.\n6. الوقاية والسيطرة على الأمراض المتوطنة.\n7. العلاج المناسب للأمراض الشائعة.\n8. توفير الأدوية الأساسية."
+  },
+  {
+    "id": 27,
+    "type": "essay",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 2,
+    "difficulty": "سهل",
+    "english": "Enumerate the four main functions of the health system.",
+    "arabic": "عدّد الوظائف الأربع الرئيسية للنظام الصحي.",
+    "answerText": "1. Service provision.\n2. Resource generation.\n3. Financing.\n4. Stewardship (Governance).",
+    "answerArabic": "تقديم الخدمات، وتوفير وتنمية الموارد، والتمويل، والحوكمة والإشراف."
+  },
+  {
+    "id": 28,
+    "type": "essay",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 3,
+    "difficulty": "سهل",
+    "english": "Enumerate the six challenges of PHC.",
+    "arabic": "عدّد التحديات الستة للرعاية الصحية الأولية.",
+    "answerText": "1. Understaffing in rural units.\n2. Community preference for hospitals over PHC.\n3. Limited diagnostic capacity in some units.\n4. Variability in service quality.\n5. Need for more training in family medicine.\n6. Weak referral feedback from hospitals.",
+    "answerArabic": "1. نقص العاملين في الوحدات الريفية.\n2. تفضيل المجتمع للمستشفيات على الرعاية الأولية.\n3. محدودية الإمكانيات التشخيصية في بعض الوحدات.\n4. تفاوت جودة الخدمات.\n5. الحاجة إلى مزيد من التدريب في طب الأسرة.\n6. ضعف المعلومات الراجعة من المستشفيات بعد الإحالة."
+  },
+  {
+    "id": 29,
+    "type": "essay",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 4,
+    "difficulty": "سهل",
+    "english": "Mention five benefits of PHC.",
+    "arabic": "اذكر خمس فوائد للرعاية الصحية الأولية.",
+    "answerText": "1. Reduces hospital burden.\n2. Early detection saves lives.\n3. Reduces healthcare costs.\n4. Improves equity.\n5. Enhances health outcomes.",
+    "answerArabic": "تقليل الضغط على المستشفيات، وإنقاذ الأرواح بالكشف المبكر، وتقليل تكاليف الرعاية، وتحسين العدالة الصحية، وتحسين النتائج الصحية."
+  },
+  {
+    "id": 30,
+    "type": "essay",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 5,
+    "difficulty": "متوسط",
+    "english": "Explain the six core principles of PHC.",
+    "arabic": "اشرح المبادئ الأساسية الستة للرعاية الصحية الأولية.",
+    "answerText": "1. Accessibility: Services should be geographically close and financially affordable.\n2. Continuity of care: Regular follow-up over time.\n3. Comprehensiveness: Providing a wide range of health services.\n4. Community participation: Involving communities in identifying health priorities.\n5. Equity: Ensuring fair access for all population groups.\n6. Intersectoral coordination: Cooperation between health and other sectors.",
+    "answerArabic": "1. سهولة الوصول: الخدمات قريبة جغرافيًا وتكلفتها مناسبة.\n2. استمرارية الرعاية: متابعة المرضى بانتظام.\n3. الشمولية: تقديم مجموعة واسعة من الخدمات الصحية.\n4. المشاركة المجتمعية: مشاركة المجتمع في تحديد الأولويات الصحية.\n5. العدالة: ضمان وصول جميع الفئات للرعاية بصورة عادلة.\n6. التنسيق بين القطاعات: التعاون بين القطاع الصحي والقطاعات الأخرى."
+  },
+  {
+    "id": 31,
+    "type": "essay",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 6,
+    "difficulty": "متوسط",
+    "english": "Mention the three goals of the health system.",
+    "arabic": "اذكر الأهداف الثلاثة للنظام الصحي.",
+    "answerText": "1. Improving health of the population.\n2. Responsiveness to people's expectations.\n3. Fair financial contribution.",
+    "answerArabic": "تحسين صحة السكان، والاستجابة لتوقعات الناس، والعدالة في المساهمة المالية."
+  },
+  {
+    "id": 32,
+    "type": "essay",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 7,
+    "difficulty": "متوسط",
+    "english": "Describe the structure of PHC facilities in Egypt.",
+    "arabic": "اشرح هيكل منشآت الرعاية الصحية الأولية في مصر.",
+    "answerText": "Two types of health units: Rural health units and urban health units.\nThree types of health centers: Family health centers, maternal and child health centers, and vaccination centers.",
+    "answerArabic": "نوعان من الوحدات: الريفية والحضرية.\nثلاثة أنواع من المراكز: صحة الأسرة وصحة الأم والطفل والتطعيمات."
+  },
+  {
+    "id": 33,
+    "type": "essay",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 8,
+    "difficulty": "متوسط",
+    "english": "Define the catchment area of a PHC facility.",
+    "arabic": "عرّف نطاق الخدمة لمنشأة الرعاية الصحية الأولية.",
+    "answerText": "A catchment area is a defined geographical area and a specific population served by a health facility.",
+    "answerArabic": "هو نطاق جغرافي محدد ومجموعة محددة من السكان تكون المنشأة الصحية مسؤولة عن خدمتهم."
+  },
+  {
+    "id": 34,
+    "type": "essay",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 9,
+    "difficulty": "صعب",
+    "english": "Differentiate between accessibility and equity in PHC.",
+    "arabic": "فرّق بين سهولة الوصول والعدالة في الرعاية الصحية الأولية.",
+    "answerText": "Accessibility means that health services are geographically close and financially affordable. Equity means ensuring fair access to healthcare for all population groups according to their needs.",
+    "answerArabic": "سهولة الوصول تعني أن الخدمات قريبة وتكلفتها مناسبة، أما العدالة فتعني ضمان وصول جميع فئات المجتمع للخدمات بصورة عادلة وفقًا لاحتياجاتهم."
+  },
+  {
+    "id": 35,
+    "type": "essay",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 10,
+    "difficulty": "صعب",
+    "english": "Differentiate between the components, principles, and benefits of PHC.",
+    "arabic": "فرّق بين مكونات ومبادئ وفوائد الرعاية الصحية الأولية.",
+    "answerText": "Components: Essential services and activities, e.g., immunization.\nPrinciples: Rules guiding service delivery, e.g., accessibility.\nBenefits: Positive results of PHC, e.g., reduced hospital burden.",
+    "answerArabic": "المكونات: الخدمات والأنشطة الأساسية مثل التطعيمات.\nالمبادئ: القواعد الموجهة لتقديم الخدمات مثل سهولة الوصول.\nالفوائد: النتائج الإيجابية مثل تقليل الضغط على المستشفيات."
+  },
+  {
+    "id": 36,
+    "type": "mcq",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 1,
+    "difficulty": "سهل",
+    "english": "How many essential components of PHC are listed in the lecture?",
+    "arabic": "كم عدد المكونات الأساسية للرعاية الأولية المذكورة في المحاضرة؟",
+    "correct": "D",
+    "explanation": "المحاضرة تحدد ثمانية مكونات أساسية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Five components",
+        "meaning": "خمسة مكونات"
+      },
+      {
+        "letter": "B",
+        "text": "Six components",
+        "meaning": "ستة مكونات"
+      },
+      {
+        "letter": "C",
+        "text": "Seven components",
+        "meaning": "سبعة مكونات"
+      },
+      {
+        "letter": "D",
+        "text": "Eight components",
+        "meaning": "ثمانية مكونات"
+      }
+    ],
+    "answerText": "D) Eight components — ثمانية مكونات"
+  },
+  {
+    "id": 37,
+    "type": "mcq",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 2,
+    "difficulty": "سهل",
+    "english": "Which component includes growth monitoring?",
+    "arabic": "أي مكون يشمل متابعة النمو؟",
+    "correct": "A",
+    "explanation": "متابعة نمو الأطفال جزء من تقييم حالتهم الغذائية واكتشاف سوء التغذية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Nutrition and food supply",
+        "meaning": "التغذية والإمداد الغذائي"
+      },
+      {
+        "letter": "B",
+        "text": "Clean water and sanitation",
+        "meaning": "المياه والإصحاح البيئي"
+      },
+      {
+        "letter": "C",
+        "text": "Treatment of common diseases",
+        "meaning": "علاج الأمراض الشائعة"
+      },
+      {
+        "letter": "D",
+        "text": "Provision of essential medicines",
+        "meaning": "توفير الأدوية الأساسية"
+      }
+    ],
+    "answerText": "A) Nutrition and food supply — التغذية والإمداد الغذائي"
+  },
+  {
+    "id": 38,
+    "type": "mcq",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 3,
+    "difficulty": "سهل",
+    "english": "Which of the following is a PHC challenge?",
+    "arabic": "أي مما يلي يعتبر تحديًا للرعاية الأولية؟",
+    "correct": "C",
+    "explanation": "نقص العاملين مشكلة تعوق تقديم الرعاية، أما الباقي فهو فوائد.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Improved health outcomes",
+        "meaning": "تحسن النتائج الصحية"
+      },
+      {
+        "letter": "B",
+        "text": "Reduced healthcare costs",
+        "meaning": "انخفاض تكاليف الرعاية"
+      },
+      {
+        "letter": "C",
+        "text": "Understaffing in rural units",
+        "meaning": "نقص العاملين في الوحدات الريفية"
+      },
+      {
+        "letter": "D",
+        "text": "Improved healthcare equity",
+        "meaning": "تحسن العدالة الصحية"
+      }
+    ],
+    "answerText": "C) Understaffing in rural units — نقص العاملين في الوحدات الريفية"
+  },
+  {
+    "id": 39,
+    "type": "mcq",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 4,
+    "difficulty": "سهل",
+    "english": "What does MCH stand for?",
+    "arabic": "إلى ماذا يشير اختصار MCH؟",
+    "correct": "B",
+    "explanation": "الاختصار يشير إلى الخدمات المتعلقة بصحة الأم والطفل.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Medical and community health",
+        "meaning": "الصحة الطبية والمجتمعية"
+      },
+      {
+        "letter": "B",
+        "text": "Maternal and child health",
+        "meaning": "صحة الأم والطفل"
+      },
+      {
+        "letter": "C",
+        "text": "Management of chronic health",
+        "meaning": "إدارة الصحة المزمنة"
+      },
+      {
+        "letter": "D",
+        "text": "Monitoring of community health",
+        "meaning": "مراقبة صحة المجتمع"
+      }
+    ],
+    "answerText": "B) Maternal and child health — صحة الأم والطفل"
+  },
+  {
+    "id": 40,
+    "type": "mcq",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 5,
+    "difficulty": "سهل",
+    "english": "How many main goals of the health system are described in the lecture?",
+    "arabic": "كم عدد الأهداف الرئيسية للنظام الصحي المذكورة في المحاضرة؟",
+    "correct": "D",
+    "explanation": "الأهداف هي تحسين الصحة والاستجابة لتوقعات الناس والعدالة المالية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Five goals",
+        "meaning": "خمسة أهداف"
+      },
+      {
+        "letter": "B",
+        "text": "Four goals",
+        "meaning": "أربعة أهداف"
+      },
+      {
+        "letter": "C",
+        "text": "Six goals",
+        "meaning": "ستة أهداف"
+      },
+      {
+        "letter": "D",
+        "text": "Three goals",
+        "meaning": "ثلاثة أهداف"
+      }
+    ],
+    "answerText": "D) Three goals — ثلاثة أهداف"
+  },
+  {
+    "id": 41,
+    "type": "mcq",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 6,
+    "difficulty": "سهل",
+    "english": "Which principle focuses on regular patient follow-up?",
+    "arabic": "أي مبدأ يركز على متابعة المريض بصورة منتظمة؟",
+    "correct": "A",
+    "explanation": "الاستمرارية تعني متابعة المريض مع مرور الوقت، خاصة في الأمراض المزمنة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Continuity of care",
+        "meaning": "استمرارية الرعاية"
+      },
+      {
+        "letter": "B",
+        "text": "Community participation",
+        "meaning": "المشاركة المجتمعية"
+      },
+      {
+        "letter": "C",
+        "text": "Intersectoral coordination",
+        "meaning": "التنسيق بين القطاعات"
+      },
+      {
+        "letter": "D",
+        "text": "Equity of care",
+        "meaning": "العدالة في الرعاية"
+      }
+    ],
+    "answerText": "A) Continuity of care — استمرارية الرعاية"
+  },
+  {
+    "id": 42,
+    "type": "mcq",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 7,
+    "difficulty": "متوسط",
+    "english": "Which benefit results from treating simple cases at health units rather than hospitals?",
+    "arabic": "أي فائدة تنتج عن علاج الحالات البسيطة في الوحدات الصحية بدلًا من المستشفيات؟",
+    "correct": "C",
+    "explanation": "علاج الحالات البسيطة في الوحدة يخفف الضغط على المستشفيات ويترك إمكانياتها للحالات الأكثر احتياجًا.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Increased specialist demand",
+        "meaning": "زيادة الطلب على الأخصائيين"
+      },
+      {
+        "letter": "B",
+        "text": "Increased hospital admissions",
+        "meaning": "زيادة دخول المستشفيات"
+      },
+      {
+        "letter": "C",
+        "text": "Reduced hospital burden",
+        "meaning": "تقليل الضغط على المستشفيات"
+      },
+      {
+        "letter": "D",
+        "text": "Reduced community participation",
+        "meaning": "انخفاض المشاركة المجتمعية"
+      }
+    ],
+    "answerText": "C) Reduced hospital burden — تقليل الضغط على المستشفيات"
+  },
+  {
+    "id": 43,
+    "type": "mcq",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 8,
+    "difficulty": "متوسط",
+    "english": "Which principle involves people in identifying their health priorities?",
+    "arabic": "أي مبدأ يشرك الناس في تحديد أولوياتهم الصحية؟",
+    "correct": "B",
+    "explanation": "المجتمع يشارك في تحديد المشكلات الصحية بدلًا من الاكتفاء بتلقي الخدمات.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Intersectoral coordination",
+        "meaning": "التنسيق بين القطاعات"
+      },
+      {
+        "letter": "B",
+        "text": "Community participation",
+        "meaning": "المشاركة المجتمعية"
+      },
+      {
+        "letter": "C",
+        "text": "Continuity of care",
+        "meaning": "استمرارية الرعاية"
+      },
+      {
+        "letter": "D",
+        "text": "Comprehensiveness",
+        "meaning": "شمولية الرعاية"
+      }
+    ],
+    "answerText": "B) Community participation — المشاركة المجتمعية"
+  },
+  {
+    "id": 44,
+    "type": "mcq",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 9,
+    "difficulty": "متوسط",
+    "english": "Which component is most directly related to preventing waterborne diseases?",
+    "arabic": "أي مكون يرتبط بصورة مباشرة بالوقاية من الأمراض المنقولة بالمياه؟",
+    "correct": "D",
+    "explanation": "توفير مياه آمنة وصرف صحي سليم يقلل انتشار الأمراض الناتجة عن تلوث المياه.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Maternal and child health",
+        "meaning": "صحة الأم والطفل"
+      },
+      {
+        "letter": "B",
+        "text": "Treatment of common diseases",
+        "meaning": "علاج الأمراض الشائعة"
+      },
+      {
+        "letter": "C",
+        "text": "Nutrition and food supply",
+        "meaning": "التغذية والإمداد الغذائي"
+      },
+      {
+        "letter": "D",
+        "text": "Clean water and sanitation",
+        "meaning": "المياه النظيفة والإصحاح البيئي"
+      }
+    ],
+    "answerText": "D) Clean water and sanitation — المياه النظيفة والإصحاح البيئي"
+  },
+  {
+    "id": 45,
+    "type": "mcq",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 10,
+    "difficulty": "متوسط",
+    "english": "Providing preventive, promotive, curative, and rehabilitative services reflects:",
+    "arabic": "توفير الخدمات الوقائية والتعزيزية والعلاجية والتأهيلية يعكس:",
+    "correct": "A",
+    "explanation": "الشمولية تعني توفير مجموعة متنوعة من الخدمات بدلًا من الاقتصار على خدمة واحدة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Comprehensiveness",
+        "meaning": "شمولية الرعاية"
+      },
+      {
+        "letter": "B",
+        "text": "Accessibility",
+        "meaning": "سهولة الوصول"
+      },
+      {
+        "letter": "C",
+        "text": "Continuity of care",
+        "meaning": "استمرارية الرعاية"
+      },
+      {
+        "letter": "D",
+        "text": "Community participation",
+        "meaning": "المشاركة المجتمعية"
+      }
+    ],
+    "answerText": "A) Comprehensiveness — شمولية الرعاية"
+  },
+  {
+    "id": 46,
+    "type": "mcq",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 11,
+    "difficulty": "متوسط",
+    "english": "Which classification correctly describes the structure of PHC facilities in Egypt?",
+    "arabic": "أي تصنيف يصف هيكل منشآت الرعاية الأولية في مصر بصورة صحيحة؟",
+    "correct": "C",
+    "explanation": "نوعان من الوحدات وثلاثة أنواع من المراكز، بإجمالي خمسة أنواع من المنشآت.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Three units and two centers",
+        "meaning": "ثلاث وحدات ومركزان"
+      },
+      {
+        "letter": "B",
+        "text": "Four units and one center",
+        "meaning": "أربع وحدات ومركز واحد"
+      },
+      {
+        "letter": "C",
+        "text": "Two units and three centers",
+        "meaning": "وحدتان وثلاثة مراكز"
+      },
+      {
+        "letter": "D",
+        "text": "One unit and four centers",
+        "meaning": "وحدة واحدة وأربعة مراكز"
+      }
+    ],
+    "answerText": "C) Two units and three centers — وحدتان وثلاثة مراكز"
+  },
+  {
+    "id": 47,
+    "type": "mcq",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 12,
+    "difficulty": "متوسط",
+    "english": "Which of the following is most directly related to healthcare equity?",
+    "arabic": "أي مما يلي يرتبط بصورة مباشرة بالعدالة الصحية؟",
+    "correct": "B",
+    "explanation": "العدالة تهتم بألا تحرم فئات المجتمع من الرعاية بسبب ظروفها.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Increasing hospital technology",
+        "meaning": "زيادة التكنولوجيا بالمستشفيات"
+      },
+      {
+        "letter": "B",
+        "text": "Ensuring fair access for all groups",
+        "meaning": "ضمان الوصول العادل لجميع الفئات"
+      },
+      {
+        "letter": "C",
+        "text": "Increasing treatment specialization",
+        "meaning": "زيادة التخصص في العلاج"
+      },
+      {
+        "letter": "D",
+        "text": "Providing regular patient follow-up",
+        "meaning": "توفير المتابعة المنتظمة"
+      }
+    ],
+    "answerText": "B) Ensuring fair access for all groups — ضمان الوصول العادل لجميع الفئات"
+  },
+  {
+    "id": 48,
+    "type": "mcq",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 13,
+    "difficulty": "صعب",
+    "english": "A hospital fails to send a referred patient's diagnosis back to the health unit. Which challenge does this represent?",
+    "arabic": "لم يرسل المستشفى تشخيص المريض المحال إلى الوحدة الصحية مرة أخرى. ما التحدي الذي يمثله ذلك؟",
+    "correct": "D",
+    "explanation": "المشكلة عدم وصول معلومات المريض للوحدة بعد تحويله، وليست التشخيص نفسه.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Limited diagnostic capacity",
+        "meaning": "محدودية القدرة التشخيصية"
+      },
+      {
+        "letter": "B",
+        "text": "Variability in service quality",
+        "meaning": "تفاوت جودة الخدمات"
+      },
+      {
+        "letter": "C",
+        "text": "Understaffing in rural units",
+        "meaning": "نقص العاملين في الوحدات الريفية"
+      },
+      {
+        "letter": "D",
+        "text": "Weak referral feedback",
+        "meaning": "ضعف المعلومات الراجعة بعد الإحالة"
+      }
+    ],
+    "answerText": "D) Weak referral feedback — ضعف المعلومات الراجعة بعد الإحالة"
+  },
+  {
+    "id": 49,
+    "type": "mcq",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 14,
+    "difficulty": "صعب",
+    "english": "A health unit provides free essential drugs, but patients live far away from it. Which principle remains poorly achieved?",
+    "arabic": "توفر وحدة صحية الأدوية الأساسية مجانًا، لكن المرضى يعيشون بعيدًا عنها. أي مبدأ لم يتحقق بصورة جيدة؟",
+    "correct": "A",
+    "explanation": "رغم مجانية الخدمة، يمثل بعد المسافة عائقًا جغرافيًا للوصول إليها.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Accessibility",
+        "meaning": "سهولة الوصول"
+      },
+      {
+        "letter": "B",
+        "text": "Comprehensiveness",
+        "meaning": "شمولية الرعاية"
+      },
+      {
+        "letter": "C",
+        "text": "Community participation",
+        "meaning": "المشاركة المجتمعية"
+      },
+      {
+        "letter": "D",
+        "text": "Continuity of care",
+        "meaning": "استمرارية الرعاية"
+      }
+    ],
+    "answerText": "A) Accessibility — سهولة الوصول"
+  },
+  {
+    "id": 50,
+    "type": "mcq",
+    "chapter": 2,
+    "chapterTitle": "Important Essay Questions",
+    "number": 15,
+    "difficulty": "صعب",
+    "english": "Which pair correctly matches a PHC activity with its benefit?",
+    "arabic": "أي زوج يربط بصورة صحيحة بين نشاط للرعاية الأولية وفائدته؟",
+    "correct": "C",
+    "explanation": "الكشف المبكر يساعد على اكتشاف الأمراض وعلاجها قبل تفاقمها ويحسن النتائج الصحية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Health education → increased hospital burden.",
+        "meaning": "التثقيف الصحي يؤدي إلى زيادة الضغط على المستشفيات."
+      },
+      {
+        "letter": "B",
+        "text": "Patient follow-up → increased service gaps.",
+        "meaning": "متابعة المرضى تؤدي إلى زيادة فجوات الخدمات."
+      },
+      {
+        "letter": "C",
+        "text": "Early screening → improved health outcomes.",
+        "meaning": "الكشف المبكر يؤدي إلى تحسين النتائج الصحية."
+      },
+      {
+        "letter": "D",
+        "text": "Essential medicines → reduced access to care.",
+        "meaning": "الأدوية الأساسية تؤدي إلى انخفاض الوصول للرعاية."
+      }
+    ],
+    "answerText": "C) Early screening → improved health outcomes. — الكشف المبكر يؤدي إلى تحسين النتائج الصحية."
+  },
+  {
+    "id": 51,
+    "type": "essay",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 1,
+    "difficulty": "سهل",
+    "english": "What are the main indicators of improved population health?",
+    "arabic": "ما المؤشرات الرئيسية لتحسن صحة السكان؟",
+    "answerText": "1. Reduced mortality rates.\n2. Reduced morbidity rates.\n3. Reduced disability rates.\n4. Increased life expectancy.\n5. Reduced health inequalities.",
+    "answerArabic": "انخفاض معدلات الوفيات والمراضة والإعاقة، وزيادة متوسط العمر المتوقع، وتقليل الفجوات الصحية."
+  },
+  {
+    "id": 52,
+    "type": "essay",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 2,
+    "difficulty": "سهل",
+    "english": "Mention four non-medical expectations of patients.",
+    "arabic": "اذكر أربعة من توقعات المرضى غير الطبية.",
+    "answerText": "1. Respect.\n2. Dignity.\n3. Autonomy.\n4. Timeliness of care.",
+    "answerArabic": "الاحترام والكرامة والاستقلالية في اتخاذ القرارات وتقديم الرعاية في الوقت المناسب."
+  },
+  {
+    "id": 53,
+    "type": "essay",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 3,
+    "difficulty": "سهل",
+    "english": "Enumerate the main sources of healthcare financing.",
+    "arabic": "عدّد المصادر الرئيسية لتمويل الرعاية الصحية.",
+    "answerText": "1. General taxation.\n2. Social or private health insurance.\n3. Out-of-pocket payments.\n4. Donations or external aid.",
+    "answerArabic": "الضرائب العامة، والتأمين الصحي الاجتماعي أو الخاص، والدفع المباشر من جيب المريض، والتبرعات أو المساعدات الخارجية."
+  },
+  {
+    "id": 54,
+    "type": "essay",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 4,
+    "difficulty": "سهل",
+    "english": "Mention the three types of health system resources.",
+    "arabic": "اذكر الأنواع الثلاثة لموارد النظام الصحي.",
+    "answerText": "1. Human resources.\n2. Physical resources.\n3. Knowledge resources.",
+    "answerArabic": "الموارد البشرية والمادية والمعرفية."
+  },
+  {
+    "id": 55,
+    "type": "essay",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 5,
+    "difficulty": "متوسط",
+    "english": "Explain how a health system can improve population health.",
+    "arabic": "اشرح كيف يستطيع النظام الصحي تحسين صحة السكان.",
+    "answerText": "Population health can be improved through disease prevention, health promotion, effective treatment, and rehabilitation. These activities help reduce mortality, morbidity, disability, and health inequalities.",
+    "answerArabic": "يمكن تحسين صحة السكان من خلال الوقاية من الأمراض وتعزيز الصحة والعلاج الفعال وإعادة التأهيل، مما يساعد على تقليل الوفيات والمراضة والإعاقات والفجوات الصحية."
+  },
+  {
+    "id": 56,
+    "type": "essay",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 6,
+    "difficulty": "متوسط",
+    "english": "Define responsiveness to people's expectations and give examples.",
+    "arabic": "عرّف الاستجابة لتوقعات الناس مع ذكر أمثلة.",
+    "answerText": "Responsiveness is the ability of the health system to meet people's non-medical expectations. Examples include respect, confidentiality, privacy, good communication, and short waiting times.",
+    "answerArabic": "هي قدرة النظام الصحي على تلبية توقعات الناس غير الطبية مثل الاحترام والسرية والخصوصية والتواصل الجيد وتقليل فترات الانتظار."
+  },
+  {
+    "id": 57,
+    "type": "essay",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 7,
+    "difficulty": "متوسط",
+    "english": "Explain fair financial contribution and how it can be achieved.",
+    "arabic": "اشرح العدالة في المساهمة المالية وكيفية تحقيقها.",
+    "answerText": "Fair financial contribution means that people can access healthcare without financial hardship and contribute according to their ability to pay. It can be achieved through health insurance systems and subsidies.",
+    "answerArabic": "تعني حصول الناس على الرعاية الصحية دون أعباء مالية شديدة ومساهمتهم حسب قدرتهم على الدفع، ويمكن تحقيقها من خلال التأمين الصحي والدعم المالي."
+  },
+  {
+    "id": 58,
+    "type": "essay",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 8,
+    "difficulty": "متوسط",
+    "english": "Explain the main activities of stewardship (governance).",
+    "arabic": "اشرح الأنشطة الرئيسية للحوكمة والإشراف.",
+    "answerText": "1. Setting health strategies and priorities.\n2. Regulating healthcare providers.\n3. Monitoring performance.\n4. Ensuring accountability.",
+    "answerArabic": "وضع الاستراتيجيات والأولويات الصحية، وتنظيم مقدمي الخدمات، ومراقبة الأداء، وضمان المساءلة والمحاسبة."
+  },
+  {
+    "id": 59,
+    "type": "essay",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 9,
+    "difficulty": "صعب",
+    "english": "Differentiate between mobilizing, pooling, and allocating financial resources.",
+    "arabic": "فرّق بين جمع وتجميع وتخصيص الموارد المالية.",
+    "answerText": "Mobilizing: Collecting money from different financing sources.\nPooling: Combining funds to share financial risks.\nAllocating: Distributing funds to pay for healthcare services.",
+    "answerArabic": "جمع الأموال: الحصول عليها من مصادر التمويل المختلفة.\nتجميع الأموال: وضعها في صناديق مشتركة لتوزيع المخاطر المالية.\nتخصيص الأموال: توزيعها للإنفاق على الخدمات الصحية."
+  },
+  {
+    "id": 60,
+    "type": "essay",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 10,
+    "difficulty": "صعب",
+    "english": "Explain how the four health system functions work together in a vaccination campaign.",
+    "arabic": "اشرح كيف تعمل الوظائف الأربع للنظام الصحي معًا في حملة تطعيمات.",
+    "answerText": "1. Governance sets policies and supervises the campaign.\n2. Financing provides the required funds.\n3. Resource generation provides trained staff, vaccines, and equipment.\n4. Service provision delivers vaccines to the population.",
+    "answerArabic": "1. الحوكمة تضع السياسات وتشرف على الحملة.\n2. التمويل يوفر الأموال اللازمة.\n3. تنمية الموارد توفر العاملين المدربين واللقاحات والأجهزة.\n4. تقديم الخدمات يقوم بإعطاء التطعيمات للسكان."
+  },
+  {
+    "id": 61,
+    "type": "mcq",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 1,
+    "difficulty": "سهل",
+    "english": "What does mortality refer to?",
+    "arabic": "إلى ماذا يشير مصطلح Mortality؟",
+    "correct": "B",
+    "explanation": "Mortality تعني الوفيات، بينما Morbidity تعني المراضة أو وجود الأمراض.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Illness and disease",
+        "meaning": "المرض والإصابة بالأمراض"
+      },
+      {
+        "letter": "B",
+        "text": "Deaths in a population",
+        "meaning": "الوفيات بين السكان"
+      },
+      {
+        "letter": "C",
+        "text": "Physical disability",
+        "meaning": "الإعاقة الجسدية"
+      },
+      {
+        "letter": "D",
+        "text": "Expected length of life",
+        "meaning": "العمر المتوقع"
+      }
+    ],
+    "answerText": "B) Deaths in a population — الوفيات بين السكان"
+  },
+  {
+    "id": 62,
+    "type": "mcq",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 2,
+    "difficulty": "سهل",
+    "english": "Which term refers to illness or disease in a population?",
+    "arabic": "أي مصطلح يشير إلى المرض أو المراضة بين السكان؟",
+    "correct": "A",
+    "explanation": "المراضة ترتبط بحدوث الأمراض أو وجودها بين السكان.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Morbidity",
+        "meaning": "المراضة"
+      },
+      {
+        "letter": "B",
+        "text": "Mortality",
+        "meaning": "الوفيات"
+      },
+      {
+        "letter": "C",
+        "text": "Autonomy",
+        "meaning": "الاستقلالية"
+      },
+      {
+        "letter": "D",
+        "text": "Equity",
+        "meaning": "العدالة"
+      }
+    ],
+    "answerText": "A) Morbidity — المراضة"
+  },
+  {
+    "id": 63,
+    "type": "mcq",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 3,
+    "difficulty": "سهل",
+    "english": "Doctors, nurses, and pharmacists are classified as:",
+    "arabic": "الأطباء والتمريض والصيادلة يُصنفون باعتبارهم:",
+    "correct": "D",
+    "explanation": "الأشخاص العاملون في النظام الصحي يمثلون الموارد البشرية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Physical resources",
+        "meaning": "موارد مادية"
+      },
+      {
+        "letter": "B",
+        "text": "Knowledge resources",
+        "meaning": "موارد معرفية"
+      },
+      {
+        "letter": "C",
+        "text": "Financial resources",
+        "meaning": "موارد مالية"
+      },
+      {
+        "letter": "D",
+        "text": "Human resources",
+        "meaning": "موارد بشرية"
+      }
+    ],
+    "answerText": "D) Human resources — موارد بشرية"
+  },
+  {
+    "id": 64,
+    "type": "mcq",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 4,
+    "difficulty": "سهل",
+    "english": "Research and information systems are examples of:",
+    "arabic": "الأبحاث ونظم المعلومات أمثلة على:",
+    "correct": "C",
+    "explanation": "لأنها توفر المعرفة والأدلة والمعلومات اللازمة لاتخاذ القرارات الصحية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Human resources",
+        "meaning": "الموارد البشرية"
+      },
+      {
+        "letter": "B",
+        "text": "Physical resources",
+        "meaning": "الموارد المادية"
+      },
+      {
+        "letter": "C",
+        "text": "Knowledge resources",
+        "meaning": "الموارد المعرفية"
+      },
+      {
+        "letter": "D",
+        "text": "Financial resources",
+        "meaning": "الموارد المالية"
+      }
+    ],
+    "answerText": "C) Knowledge resources — الموارد المعرفية"
+  },
+  {
+    "id": 65,
+    "type": "mcq",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 5,
+    "difficulty": "سهل",
+    "english": "General taxation is mainly associated with which function?",
+    "arabic": "ترتبط الضرائب العامة بصورة أساسية بأي وظيفة؟",
+    "correct": "B",
+    "explanation": "الضرائب العامة أحد مصادر تمويل النظام الصحي.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Service provision",
+        "meaning": "تقديم الخدمات"
+      },
+      {
+        "letter": "B",
+        "text": "Financing",
+        "meaning": "التمويل"
+      },
+      {
+        "letter": "C",
+        "text": "Resource generation",
+        "meaning": "تنمية الموارد"
+      },
+      {
+        "letter": "D",
+        "text": "Stewardship",
+        "meaning": "الحوكمة"
+      }
+    ],
+    "answerText": "B) Financing — التمويل"
+  },
+  {
+    "id": 66,
+    "type": "mcq",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 6,
+    "difficulty": "سهل",
+    "english": "Hospital buildings and medical equipment are examples of:",
+    "arabic": "مباني المستشفيات والأجهزة الطبية أمثلة على:",
+    "correct": "A",
+    "explanation": "المباني والأجهزة موارد ملموسة تستخدم لتقديم الخدمات.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Physical resources",
+        "meaning": "الموارد المادية"
+      },
+      {
+        "letter": "B",
+        "text": "Human resources",
+        "meaning": "الموارد البشرية"
+      },
+      {
+        "letter": "C",
+        "text": "Knowledge resources",
+        "meaning": "الموارد المعرفية"
+      },
+      {
+        "letter": "D",
+        "text": "Financial resources",
+        "meaning": "الموارد المالية"
+      }
+    ],
+    "answerText": "A) Physical resources — الموارد المادية"
+  },
+  {
+    "id": 67,
+    "type": "mcq",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 7,
+    "difficulty": "متوسط",
+    "english": "Which action best demonstrates respect for patient autonomy?",
+    "arabic": "أي إجراء يعبر بصورة أفضل عن احترام استقلالية المريض؟",
+    "correct": "D",
+    "explanation": "Autonomy تعني حق المريض في المشاركة في القرارات التي تخص صحته وعلاجه.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Reducing the patient's treatment cost.",
+        "meaning": "تقليل تكلفة علاج المريض."
+      },
+      {
+        "letter": "B",
+        "text": "Providing additional medical equipment.",
+        "meaning": "توفير أجهزة طبية إضافية."
+      },
+      {
+        "letter": "C",
+        "text": "Improving hospital examination rooms.",
+        "meaning": "تحسين غرف الكشف بالمستشفى."
+      },
+      {
+        "letter": "D",
+        "text": "Involving the patient in treatment decisions.",
+        "meaning": "إشراك المريض في قرارات العلاج."
+      }
+    ],
+    "answerText": "D) Involving the patient in treatment decisions. — إشراك المريض في قرارات العلاج."
+  },
+  {
+    "id": 68,
+    "type": "mcq",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 8,
+    "difficulty": "متوسط",
+    "english": "Which action primarily protects patient confidentiality?",
+    "arabic": "أي إجراء يحافظ بصورة أساسية على سرية معلومات المريض؟",
+    "correct": "C",
+    "explanation": "Confidentiality تعني الحفاظ على سرية المعلومات الطبية ومنع الإفصاح عنها دون تصريح.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Providing comfortable waiting areas.",
+        "meaning": "توفير أماكن انتظار مريحة."
+      },
+      {
+        "letter": "B",
+        "text": "Reducing consultation waiting time.",
+        "meaning": "تقليل مدة انتظار الكشف."
+      },
+      {
+        "letter": "C",
+        "text": "Preventing unauthorized disclosure of records.",
+        "meaning": "منع إفشاء السجلات لغير المصرح لهم."
+      },
+      {
+        "letter": "D",
+        "text": "Increasing the number of specialists.",
+        "meaning": "زيادة عدد الأخصائيين."
+      }
+    ],
+    "answerText": "C) Preventing unauthorized disclosure of records. — منع إفشاء السجلات لغير المصرح لهم."
+  },
+  {
+    "id": 69,
+    "type": "mcq",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 9,
+    "difficulty": "متوسط",
+    "english": "Which function includes developing clinical skills through nursing training?",
+    "arabic": "أي وظيفة تشمل تطوير المهارات السريرية من خلال تدريب التمريض؟",
+    "correct": "B",
+    "explanation": "التدريب يطور مهارات الموارد البشرية الموجودة في النظام الصحي.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Financing",
+        "meaning": "التمويل"
+      },
+      {
+        "letter": "B",
+        "text": "Resource generation",
+        "meaning": "توفير وتنمية الموارد"
+      },
+      {
+        "letter": "C",
+        "text": "Service provision",
+        "meaning": "تقديم الخدمات"
+      },
+      {
+        "letter": "D",
+        "text": "Stewardship",
+        "meaning": "الحوكمة"
+      }
+    ],
+    "answerText": "B) Resource generation — توفير وتنمية الموارد"
+  },
+  {
+    "id": 70,
+    "type": "mcq",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 10,
+    "difficulty": "متوسط",
+    "english": "What does an out-of-pocket payment mean?",
+    "arabic": "ما المقصود بالدفع المباشر من جيب المريض؟",
+    "correct": "A",
+    "explanation": "المصطلح يقصد به الأموال التي يتحملها المريض بنفسه عند الحصول على الخدمة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Money paid directly by the patient.",
+        "meaning": "أموال يدفعها المريض مباشرة."
+      },
+      {
+        "letter": "B",
+        "text": "Money paid through general taxation.",
+        "meaning": "أموال تدفع من خلال الضرائب العامة."
+      },
+      {
+        "letter": "C",
+        "text": "Money provided through external aid.",
+        "meaning": "أموال تقدم من خلال المساعدات الخارجية."
+      },
+      {
+        "letter": "D",
+        "text": "Money paid by an insurance fund.",
+        "meaning": "أموال يدفعها صندوق التأمين."
+      }
+    ],
+    "answerText": "A) Money paid directly by the patient. — أموال يدفعها المريض مباشرة."
+  },
+  {
+    "id": 71,
+    "type": "mcq",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 11,
+    "difficulty": "متوسط",
+    "english": "Which goal is most directly achieved by providing short waiting times?",
+    "arabic": "أي هدف يتحقق بصورة مباشرة من خلال تقليل فترات الانتظار؟",
+    "correct": "D",
+    "explanation": "الحصول على الرعاية في الوقت المناسب من توقعات المرضى غير الطبية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Resource generation",
+        "meaning": "تنمية الموارد"
+      },
+      {
+        "letter": "B",
+        "text": "Improving population health",
+        "meaning": "تحسين صحة السكان"
+      },
+      {
+        "letter": "C",
+        "text": "Fair financial contribution",
+        "meaning": "العدالة في المساهمة المالية"
+      },
+      {
+        "letter": "D",
+        "text": "Responsiveness to expectations",
+        "meaning": "الاستجابة للتوقعات"
+      }
+    ],
+    "answerText": "D) Responsiveness to expectations — الاستجابة للتوقعات"
+  },
+  {
+    "id": 72,
+    "type": "mcq",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 12,
+    "difficulty": "متوسط",
+    "english": "Which activity is an example of health system governance?",
+    "arabic": "أي نشاط يعتبر مثالًا على حوكمة النظام الصحي؟",
+    "correct": "C",
+    "explanation": "مراقبة الأداء والتأكد من الالتزام بالمعايير جزء من الحوكمة والإشراف.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Purchasing medical equipment.",
+        "meaning": "شراء الأجهزة الطبية."
+      },
+      {
+        "letter": "B",
+        "text": "Performing surgical operations.",
+        "meaning": "إجراء العمليات الجراحية."
+      },
+      {
+        "letter": "C",
+        "text": "Monitoring hospital performance.",
+        "meaning": "مراقبة أداء المستشفيات."
+      },
+      {
+        "letter": "D",
+        "text": "Collecting health insurance fees.",
+        "meaning": "جمع رسوم التأمين الصحي."
+      }
+    ],
+    "answerText": "C) Monitoring hospital performance. — مراقبة أداء المستشفيات."
+  },
+  {
+    "id": 73,
+    "type": "mcq",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 13,
+    "difficulty": "صعب",
+    "english": "A health system successfully treats diseases, but poor families become poorer because of medical bills. Which goal is least achieved?",
+    "arabic": "يعالج النظام الصحي الأمراض بنجاح، لكن الأسر الفقيرة تصبح أكثر فقرًا بسبب فواتير العلاج. أي هدف هو الأقل تحققًا؟",
+    "correct": "B",
+    "explanation": "المشكلة هي عدم حماية الأسر من الأعباء المالية الناتجة عن المرض.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Responsiveness to expectations",
+        "meaning": "الاستجابة للتوقعات"
+      },
+      {
+        "letter": "B",
+        "text": "Fair financial contribution",
+        "meaning": "العدالة في المساهمة المالية"
+      },
+      {
+        "letter": "C",
+        "text": "Improvement of population health",
+        "meaning": "تحسين صحة السكان"
+      },
+      {
+        "letter": "D",
+        "text": "Provision of clinical services",
+        "meaning": "تقديم الخدمات العلاجية"
+      }
+    ],
+    "answerText": "B) Fair financial contribution — العدالة في المساهمة المالية"
+  },
+  {
+    "id": 74,
+    "type": "mcq",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 14,
+    "difficulty": "صعب",
+    "english": "Several insurance contributions are combined into one common fund. Which financing activity is this?",
+    "arabic": "يتم جمع اشتراكات التأمين المختلفة داخل صندوق مشترك. ما نشاط التمويل المقصود؟",
+    "correct": "A",
+    "explanation": "تجميع الأموال في صندوق مشترك يساعد على توزيع المخاطر المالية بين المشتركين.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Pooling",
+        "meaning": "تجميع الأموال"
+      },
+      {
+        "letter": "B",
+        "text": "Allocating",
+        "meaning": "تخصيص الأموال"
+      },
+      {
+        "letter": "C",
+        "text": "Regulating",
+        "meaning": "التنظيم"
+      },
+      {
+        "letter": "D",
+        "text": "Monitoring",
+        "meaning": "المراقبة"
+      }
+    ],
+    "answerText": "A) Pooling — تجميع الأموال"
+  },
+  {
+    "id": 75,
+    "type": "mcq",
+    "chapter": 3,
+    "chapterTitle": "Health System Goals & Functions",
+    "number": 15,
+    "difficulty": "صعب",
+    "english": "A hospital has sufficient funds and equipment, but lacks trained staff to operate them. Which function is primarily deficient?",
+    "arabic": "يمتلك مستشفى أموالًا وأجهزة كافية، لكنه يفتقر إلى العاملين المدربين لتشغيلها. أي وظيفة تعاني من القصور بصورة أساسية؟",
+    "correct": "D",
+    "explanation": "القصور الأساسي في الموارد البشرية المؤهلة رغم توفر التمويل والأجهزة، وهذا يوضح اعتماد الوظائف على بعضها.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Financing",
+        "meaning": "التمويل"
+      },
+      {
+        "letter": "B",
+        "text": "Service provision",
+        "meaning": "تقديم الخدمات"
+      },
+      {
+        "letter": "C",
+        "text": "Stewardship",
+        "meaning": "الحوكمة"
+      },
+      {
+        "letter": "D",
+        "text": "Resource generation",
+        "meaning": "تنمية الموارد"
+      }
+    ],
+    "answerText": "D) Resource generation — تنمية الموارد"
+  },
+  {
+    "id": 76,
+    "type": "essay",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 1,
+    "difficulty": "سهل",
+    "english": "Enumerate the four main health service providers discussed in the lecture.",
+    "arabic": "عدّد الجهات الأربع الرئيسية المقدمة للخدمات الصحية التي تناولتها المحاضرة.",
+    "answerText": "1. Ministry of Health and Population (MOHP).\n2. Public and private health insurance.\n3. University hospitals.\n4. Non-governmental organizations (NGOs).",
+    "answerArabic": "وزارة الصحة والسكان، والتأمين الصحي العام والخاص، والمستشفيات الجامعية، والمنظمات غير الحكومية."
+  },
+  {
+    "id": 77,
+    "type": "essay",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 2,
+    "difficulty": "سهل",
+    "english": "Mention the main responsibilities of MOHP.",
+    "arabic": "اذكر المسؤوليات الرئيسية لوزارة الصحة والسكان.",
+    "answerText": "1. Formulating health policies.\n2. Regulating the health sector.\n3. Monitoring communicable and non-communicable diseases.\n4. Planning and coordinating emergency and disaster responses.",
+    "answerArabic": "وضع السياسات الصحية، وتنظيم القطاع الصحي، ومراقبة الأمراض المعدية وغير المعدية، والتخطيط والتنسيق للاستجابة للطوارئ والكوارث."
+  },
+  {
+    "id": 78,
+    "type": "essay",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 3,
+    "difficulty": "سهل",
+    "english": "Mention the services covered by public health insurance.",
+    "arabic": "اذكر الخدمات التي يغطيها التأمين الصحي العام.",
+    "answerText": "1. Medical consultations.\n2. Surgical operations.\n3. Laboratory tests.\n4. Essential medications.",
+    "answerArabic": "الكشف والاستشارات الطبية، والعمليات الجراحية، والتحاليل المعملية، والأدوية الأساسية."
+  },
+  {
+    "id": 79,
+    "type": "essay",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 4,
+    "difficulty": "سهل",
+    "english": "Mention the three main roles of university hospitals.",
+    "arabic": "اذكر الأدوار الثلاثة الرئيسية للمستشفيات الجامعية.",
+    "answerText": "1. Providing advanced and tertiary care.\n2. Training medical students and health professionals.\n3. Conducting medical and clinical research.",
+    "answerArabic": "تقديم الرعاية الصحية المتقدمة والثالثية، وتدريب طلاب الطب والعاملين بالمجال الصحي، وإجراء الأبحاث الطبية والسريرية."
+  },
+  {
+    "id": 80,
+    "type": "essay",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 5,
+    "difficulty": "متوسط",
+    "english": "Explain the services provided by MOHP.",
+    "arabic": "اشرح الخدمات التي تقدمها وزارة الصحة والسكان.",
+    "answerText": "1. Operating public hospitals and primary healthcare centers.\n2. Providing national prevention programs, including vaccination and chronic disease control.\n3. Providing maternal and child health services, including prenatal, delivery, and newborn care.",
+    "answerArabic": "تشغيل المستشفيات الحكومية ومراكز الرعاية الأولية، وتوفير برامج الوقاية القومية مثل التطعيمات والسيطرة على الأمراض المزمنة، وتقديم خدمات صحة الأم والطفل بما يشمل متابعة الحمل والولادة ورعاية حديثي الولادة."
+  },
+  {
+    "id": 81,
+    "type": "essay",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 6,
+    "difficulty": "متوسط",
+    "english": "Compare public and private health insurance.",
+    "arabic": "قارن بين التأمين الصحي العام والخاص.",
+    "answerText": "Public: Publicly organized coverage for eligible citizens; includes consultations, surgeries, tests, and medicines.\nPrivate: Privately provided coverage for insured individuals; may offer faster access, greater comfort, and specialized care.",
+    "answerArabic": "العام: تغطية منظمة من القطاع العام للمواطنين المستحقين، وتشمل الكشف والجراحات والتحاليل والأدوية.\nالخاص: تغطية مقدمة من القطاع الخاص للأشخاص المؤمن عليهم، وقد توفر وصولًا أسرع وراحة أعلى ورعاية تخصصية."
+  },
+  {
+    "id": 82,
+    "type": "essay",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 7,
+    "difficulty": "متوسط",
+    "english": "Explain the roles and responsibilities of NGOs.",
+    "arabic": "اشرح أدوار ومسؤوليات المنظمات غير الحكومية.",
+    "answerText": "1. Providing basic healthcare to underserved groups.\n2. Supporting government programs and filling service gaps.\n3. Raising community awareness and promoting preventive health.\n4. Mobilizing donations and volunteers.",
+    "answerArabic": "تقديم الخدمات الصحية الأساسية للفئات التي لا تحصل على رعاية كافية، ودعم البرامج الحكومية وسد فجوات الخدمات، وزيادة الوعي المجتمعي وتعزيز الصحة الوقائية، وحشد التبرعات والمتطوعين."
+  },
+  {
+    "id": 83,
+    "type": "essay",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 8,
+    "difficulty": "متوسط",
+    "english": "Mention the healthcare services provided by NGOs.",
+    "arabic": "اذكر الخدمات الصحية التي تقدمها المنظمات غير الحكومية.",
+    "answerText": "1. Free clinics and medical convoys.\n2. Health education and screening campaigns.\n3. Medications, assistive devices, and financial support.\n4. Maternal and child health programs.\n5. Chronic disease and nutrition support.",
+    "answerArabic": "العيادات المجانية والقوافل الطبية، والتثقيف الصحي وحملات الكشف المبكر، وتوفير الأدوية والأجهزة المساعدة والدعم المالي، وبرامج صحة الأم والطفل، ودعم مرضى الأمراض المزمنة وبرامج التغذية."
+  },
+  {
+    "id": 84,
+    "type": "essay",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 9,
+    "difficulty": "صعب",
+    "english": "Compare the strengths and weaknesses of the four main healthcare providers.",
+    "arabic": "قارن بين نقاط القوة والضعف للجهات الأربع الرئيسية المقدمة للخدمات الصحية.",
+    "answerText": "MOHP: Wide coverage and government support; limited rural resources and overburdened hospitals.\nInsurance: Reduced financial burden and specialized access; coverage gaps and long waiting times.\nUniversity hospitals: Advanced care, training and research; high cost and limited accessibility.\nNGOs: Flexible programs and reach underserved groups; limited scale and dependence on donations.",
+    "answerArabic": "وزارة الصحة: التغطية الواسعة والدعم الحكومي؛ محدودية موارد الريف والضغط على المستشفيات.\nالتأمين: تقليل العبء المالي والوصول للرعاية التخصصية؛ فجوات التغطية وطول الانتظار.\nالمستشفيات الجامعية: العلاج المتقدم والتعليم والبحث؛ ارتفاع التكلفة ومحدودية الوصول.\nالمنظمات الأهلية: مرونة البرامج والوصول للفئات المحرومة؛ محدودية نطاق العمل والاعتماد على التبرعات."
+  },
+  {
+    "id": 85,
+    "type": "essay",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 10,
+    "difficulty": "صعب",
+    "english": "Explain how the main health service providers form an integrated health system.",
+    "arabic": "اشرح كيف تتعاون الجهات الرئيسية لتكوين نظام صحي متكامل.",
+    "answerText": "MOHP coordinates policies and service availability. PHC units provide early care and refer complicated cases to hospitals. University hospitals manage advanced cases. Health insurance provides financial coverage, while NGOs support underserved groups and fill service gaps.",
+    "answerArabic": "تنسق وزارة الصحة السياسات وتوافر الخدمات، وتقدم وحدات الرعاية الأولية الخدمات المبكرة وتحول الحالات المعقدة للمستشفيات، وتعالج المستشفيات الجامعية الحالات المتقدمة، ويوفر التأمين التغطية المالية، بينما تدعم المنظمات الأهلية الفئات المحرومة وتسد فجوات الخدمات."
+  },
+  {
+    "id": 86,
+    "type": "mcq",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 1,
+    "difficulty": "سهل",
+    "english": "Which organization formulates national health policies?",
+    "arabic": "أي جهة تضع السياسات الصحية القومية؟",
+    "correct": "C",
+    "explanation": "وزارة الصحة مسؤولة عن وضع السياسات الصحية وتنظيم القطاع الصحي.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "University hospitals",
+        "meaning": "المستشفيات الجامعية"
+      },
+      {
+        "letter": "B",
+        "text": "Health insurance",
+        "meaning": "التأمين الصحي"
+      },
+      {
+        "letter": "C",
+        "text": "MOHP",
+        "meaning": "وزارة الصحة والسكان"
+      },
+      {
+        "letter": "D",
+        "text": "NGOs",
+        "meaning": "المنظمات غير الحكومية"
+      }
+    ],
+    "answerText": "C) MOHP — وزارة الصحة والسكان"
+  },
+  {
+    "id": 87,
+    "type": "mcq",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 2,
+    "difficulty": "سهل",
+    "english": "Which provider primarily reduces direct patient healthcare expenses?",
+    "arabic": "أي جهة تهدف بصورة أساسية إلى تقليل نفقات العلاج المباشرة على المريض؟",
+    "correct": "A",
+    "explanation": "التأمين الصحي يوفر تغطية مالية للخدمات ويقلل المبالغ التي يتحملها المريض مباشرة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Health insurance",
+        "meaning": "التأمين الصحي"
+      },
+      {
+        "letter": "B",
+        "text": "University hospitals",
+        "meaning": "المستشفيات الجامعية"
+      },
+      {
+        "letter": "C",
+        "text": "Primary health units",
+        "meaning": "الوحدات الصحية الأولية"
+      },
+      {
+        "letter": "D",
+        "text": "Vaccination centers",
+        "meaning": "مراكز التطعيمات"
+      }
+    ],
+    "answerText": "A) Health insurance — التأمين الصحي"
+  },
+  {
+    "id": 88,
+    "type": "mcq",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 3,
+    "difficulty": "سهل",
+    "english": "Which institution combines advanced treatment, education, and research?",
+    "arabic": "أي مؤسسة تجمع بين العلاج المتقدم والتعليم والبحث العلمي؟",
+    "correct": "D",
+    "explanation": "المستشفيات الجامعية لها ثلاثة أدوار رئيسية: العلاج والتعليم والبحث العلمي.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Rural health units",
+        "meaning": "الوحدات الصحية الريفية"
+      },
+      {
+        "letter": "B",
+        "text": "Vaccination centers",
+        "meaning": "مراكز التطعيمات"
+      },
+      {
+        "letter": "C",
+        "text": "Insurance offices",
+        "meaning": "مكاتب التأمين الصحي"
+      },
+      {
+        "letter": "D",
+        "text": "University hospitals",
+        "meaning": "المستشفيات الجامعية"
+      }
+    ],
+    "answerText": "D) University hospitals — المستشفيات الجامعية"
+  },
+  {
+    "id": 89,
+    "type": "mcq",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 4,
+    "difficulty": "سهل",
+    "english": "Which provider relies heavily on donations and volunteers?",
+    "arabic": "أي جهة تعتمد بدرجة كبيرة على التبرعات والمتطوعين؟",
+    "correct": "B",
+    "explanation": "التبرعات والعمل التطوعي من الوسائل الأساسية التي تعتمد عليها المنظمات الأهلية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Public health insurance",
+        "meaning": "التأمين الصحي العام"
+      },
+      {
+        "letter": "B",
+        "text": "NGOs",
+        "meaning": "المنظمات غير الحكومية"
+      },
+      {
+        "letter": "C",
+        "text": "University hospitals",
+        "meaning": "المستشفيات الجامعية"
+      },
+      {
+        "letter": "D",
+        "text": "Private health insurance",
+        "meaning": "التأمين الصحي الخاص"
+      }
+    ],
+    "answerText": "B) NGOs — المنظمات غير الحكومية"
+  },
+  {
+    "id": 90,
+    "type": "mcq",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 5,
+    "difficulty": "سهل",
+    "english": "The Magdi Yacoub Heart Foundation is an example of:",
+    "arabic": "مؤسسة مجدي يعقوب للقلب مثال على:",
+    "correct": "C",
+    "explanation": "المؤسسة مذكورة في المحاضرة باعتبارها مثالًا على المنظمات غير الحكومية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "A public insurance organization.",
+        "meaning": "مؤسسة تأمين عام."
+      },
+      {
+        "letter": "B",
+        "text": "A private insurance company.",
+        "meaning": "شركة تأمين خاص."
+      },
+      {
+        "letter": "C",
+        "text": "A non-governmental organization.",
+        "meaning": "منظمة غير حكومية."
+      },
+      {
+        "letter": "D",
+        "text": "A governmental health authority.",
+        "meaning": "هيئة صحية حكومية."
+      }
+    ],
+    "answerText": "C) A non-governmental organization. — منظمة غير حكومية."
+  },
+  {
+    "id": 91,
+    "type": "mcq",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 6,
+    "difficulty": "سهل",
+    "english": "Which specialty is mainly associated with advanced university hospital services?",
+    "arabic": "أي تخصص يرتبط بصورة أكبر بالخدمات المتقدمة للمستشفيات الجامعية؟",
+    "correct": "A",
+    "explanation": "جراحة المخ والأعصاب من التخصصات المتقدمة المذكورة ضمن خدمات المستشفيات الجامعية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Neurosurgery",
+        "meaning": "جراحة المخ والأعصاب"
+      },
+      {
+        "letter": "B",
+        "text": "Routine immunization",
+        "meaning": "التطعيمات الروتينية"
+      },
+      {
+        "letter": "C",
+        "text": "Basic health education",
+        "meaning": "التثقيف الصحي الأساسي"
+      },
+      {
+        "letter": "D",
+        "text": "Routine growth monitoring",
+        "meaning": "متابعة النمو الروتينية"
+      }
+    ],
+    "answerText": "A) Neurosurgery — جراحة المخ والأعصاب"
+  },
+  {
+    "id": 92,
+    "type": "mcq",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 7,
+    "difficulty": "متوسط",
+    "english": "Which is a major strength of MOHP according to the lecture?",
+    "arabic": "ما إحدى نقاط القوة الرئيسية لوزارة الصحة وفقًا للمحاضرة؟",
+    "correct": "D",
+    "explanation": "شبكة المنشآت الحكومية وبرامج الوقاية القومية تساعد وزارة الصحة على الوصول إلى أعداد كبيرة من السكان.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Exclusive reliance on donations.",
+        "meaning": "الاعتماد الكامل على التبرعات."
+      },
+      {
+        "letter": "B",
+        "text": "Exclusive provision of tertiary surgery.",
+        "meaning": "الاقتصار على الجراحات الثالثية."
+      },
+      {
+        "letter": "C",
+        "text": "Exclusive focus on clinical research.",
+        "meaning": "التركيز الحصري على البحث السريري."
+      },
+      {
+        "letter": "D",
+        "text": "Wide coverage and preventive programs.",
+        "meaning": "التغطية الواسعة وبرامج الوقاية."
+      }
+    ],
+    "answerText": "D) Wide coverage and preventive programs. — التغطية الواسعة وبرامج الوقاية."
+  },
+  {
+    "id": 93,
+    "type": "mcq",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 8,
+    "difficulty": "متوسط",
+    "english": "Which is a common weakness of public health insurance in the lecture?",
+    "arabic": "ما إحدى نقاط ضعف التأمين الصحي العام المذكورة في المحاضرة؟",
+    "correct": "B",
+    "explanation": "جدول المحاضرة يذكر طول فترة الانتظار وفجوات التغطية من تحديات التأمين الصحي.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Dependence on medical volunteers.",
+        "meaning": "الاعتماد على المتطوعين الطبيين."
+      },
+      {
+        "letter": "B",
+        "text": "Long waiting times for services.",
+        "meaning": "طول فترات انتظار الخدمات."
+      },
+      {
+        "letter": "C",
+        "text": "Lack of national health policies.",
+        "meaning": "غياب السياسات الصحية القومية."
+      },
+      {
+        "letter": "D",
+        "text": "Dependence on charitable donations.",
+        "meaning": "الاعتماد على التبرعات الخيرية."
+      }
+    ],
+    "answerText": "B) Long waiting times for services. — طول فترات انتظار الخدمات."
+  },
+  {
+    "id": 94,
+    "type": "mcq",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 9,
+    "difficulty": "متوسط",
+    "english": "Which is a major strength of university hospitals?",
+    "arabic": "ما إحدى نقاط القوة الرئيسية للمستشفيات الجامعية؟",
+    "correct": "C",
+    "explanation": "المستشفيات الجامعية تتميز بالإمكانيات المتقدمة والتعليم وإجراء الأبحاث الطبية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Wide rural vaccination coverage.",
+        "meaning": "تغطية واسعة للتطعيمات الريفية."
+      },
+      {
+        "letter": "B",
+        "text": "Low-cost charitable outreach.",
+        "meaning": "خدمات خيرية ميدانية منخفضة التكلفة."
+      },
+      {
+        "letter": "C",
+        "text": "Advanced treatment and clinical research.",
+        "meaning": "العلاج المتقدم والبحث السريري."
+      },
+      {
+        "letter": "D",
+        "text": "Nationwide insurance coverage.",
+        "meaning": "التغطية التأمينية على المستوى القومي."
+      }
+    ],
+    "answerText": "C) Advanced treatment and clinical research. — العلاج المتقدم والبحث السريري."
+  },
+  {
+    "id": 95,
+    "type": "mcq",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 10,
+    "difficulty": "متوسط",
+    "english": "What is a common limitation of NGOs?",
+    "arabic": "ما أحد القيود الشائعة للمنظمات غير الحكومية؟",
+    "correct": "A",
+    "explanation": "اعتماد المنظمات الأهلية على التمويل والتبرعات قد يحد من نطاق خدماتها واستمرار تغطيتها.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Limited scale and funding.",
+        "meaning": "محدودية نطاق العمل والتمويل."
+      },
+      {
+        "letter": "B",
+        "text": "Excessive national regulation.",
+        "meaning": "الإفراط في التنظيم القومي."
+      },
+      {
+        "letter": "C",
+        "text": "Exclusive focus on tertiary care.",
+        "meaning": "التركيز الحصري على الرعاية الثالثية."
+      },
+      {
+        "letter": "D",
+        "text": "Excessive insurance coverage.",
+        "meaning": "التغطية التأمينية المفرطة."
+      }
+    ],
+    "answerText": "A) Limited scale and funding. — محدودية نطاق العمل والتمويل."
+  },
+  {
+    "id": 96,
+    "type": "mcq",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 11,
+    "difficulty": "متوسط",
+    "english": "Which organization plans and coordinates health responses to disasters?",
+    "arabic": "أي جهة تخطط وتنسق الاستجابة الصحية للكوارث؟",
+    "correct": "D",
+    "explanation": "تنسيق الاستجابة للطوارئ والكوارث من المسؤوليات المذكورة لوزارة الصحة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Private insurance companies",
+        "meaning": "شركات التأمين الخاصة"
+      },
+      {
+        "letter": "B",
+        "text": "University research centers",
+        "meaning": "مراكز الأبحاث الجامعية"
+      },
+      {
+        "letter": "C",
+        "text": "Charitable medical clinics",
+        "meaning": "العيادات الطبية الخيرية"
+      },
+      {
+        "letter": "D",
+        "text": "Ministry of Health and Population",
+        "meaning": "وزارة الصحة والسكان"
+      }
+    ],
+    "answerText": "D) Ministry of Health and Population — وزارة الصحة والسكان"
+  },
+  {
+    "id": 97,
+    "type": "mcq",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 12,
+    "difficulty": "متوسط",
+    "english": "Which service is particularly useful for NGOs to reach remote underserved communities?",
+    "arabic": "أي خدمة تساعد المنظمات الأهلية بصورة خاصة في الوصول للمجتمعات البعيدة المحرومة من الرعاية؟",
+    "correct": "B",
+    "explanation": "القوافل الطبية تنقل الخدمات إلى السكان الذين يصعب عليهم الوصول للمنشآت الصحية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "University research programs",
+        "meaning": "برامج الأبحاث الجامعية"
+      },
+      {
+        "letter": "B",
+        "text": "Medical convoys and outreach",
+        "meaning": "القوافل الطبية والخدمات الميدانية"
+      },
+      {
+        "letter": "C",
+        "text": "Private insurance contracts",
+        "meaning": "عقود التأمين الخاصة"
+      },
+      {
+        "letter": "D",
+        "text": "Advanced hospital accreditation",
+        "meaning": "اعتماد المستشفيات المتقدم"
+      }
+    ],
+    "answerText": "B) Medical convoys and outreach — القوافل الطبية والخدمات الميدانية"
+  },
+  {
+    "id": 98,
+    "type": "mcq",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 13,
+    "difficulty": "صعب",
+    "english": "According to the lecture's comparison table, which pair is correctly matched?",
+    "arabic": "وفقًا لجدول المقارنة في المحاضرة، أي زوج مرتبط بشكل صحيح؟",
+    "correct": "C",
+    "explanation": "الجدول يربط المستشفيات الجامعية أساسًا بالرعاية الثالثية المتقدمة، دون أن يعني ذلك أنها لا تقدم مستويات أخرى.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "MOHP — tertiary care only.",
+        "meaning": "وزارة الصحة: الرعاية الثالثية فقط."
+      },
+      {
+        "letter": "B",
+        "text": "NGOs — tertiary care only.",
+        "meaning": "المنظمات الأهلية: الرعاية الثالثية فقط."
+      },
+      {
+        "letter": "C",
+        "text": "University hospitals — tertiary care.",
+        "meaning": "المستشفيات الجامعية: الرعاية الثالثية."
+      },
+      {
+        "letter": "D",
+        "text": "Health insurance — primary care only.",
+        "meaning": "التأمين الصحي: الرعاية الأولية فقط."
+      }
+    ],
+    "answerText": "C) University hospitals — tertiary care. — المستشفيات الجامعية: الرعاية الثالثية."
+  },
+  {
+    "id": 99,
+    "type": "mcq",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 14,
+    "difficulty": "صعب",
+    "english": "A charity organizes screening campaigns and supplies medicines in an area with limited governmental services. What role does it primarily perform?",
+    "arabic": "تنظم جمعية خيرية حملات للكشف وتوفر الأدوية في منطقة محدودة الخدمات الحكومية. ما دورها الأساسي؟",
+    "correct": "A",
+    "explanation": "الجمعية تكمل الخدمات الناقصة وتساعد على الوصول للفئات التي لا تحصل على رعاية كافية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Filling healthcare service gaps.",
+        "meaning": "سد فجوات الخدمات الصحية."
+      },
+      {
+        "letter": "B",
+        "text": "Regulating all healthcare providers.",
+        "meaning": "تنظيم جميع مقدمي الخدمات."
+      },
+      {
+        "letter": "C",
+        "text": "Establishing national insurance policies.",
+        "meaning": "وضع سياسات التأمين القومية."
+      },
+      {
+        "letter": "D",
+        "text": "Conducting advanced clinical research.",
+        "meaning": "إجراء الأبحاث السريرية المتقدمة."
+      }
+    ],
+    "answerText": "A) Filling healthcare service gaps. — سد فجوات الخدمات الصحية."
+  },
+  {
+    "id": 100,
+    "type": "mcq",
+    "chapter": 4,
+    "chapterTitle": "Health Service Providers in Egypt",
+    "number": 15,
+    "difficulty": "صعب",
+    "english": "A patient is referred to a university hospital, while insurance covers treatment expenses. What does this illustrate?",
+    "arabic": "تم تحويل مريض إلى مستشفى جامعي، بينما غطى التأمين تكاليف العلاج. ماذا يوضح ذلك؟",
+    "correct": "D",
+    "explanation": "المستشفى يقدم الرعاية المتقدمة والتأمين يقدم التغطية المالية، فالجهات تؤدي أدوارًا مختلفة ومتكاملة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Competition between healthcare sectors.",
+        "meaning": "المنافسة بين القطاعات الصحية."
+      },
+      {
+        "letter": "B",
+        "text": "Independence of healthcare providers.",
+        "meaning": "استقلال مقدمي الخدمات الصحية."
+      },
+      {
+        "letter": "C",
+        "text": "Replacement of public health services.",
+        "meaning": "استبدال الخدمات الصحية الحكومية."
+      },
+      {
+        "letter": "D",
+        "text": "Integration of healthcare providers.",
+        "meaning": "التكامل بين مقدمي الخدمات الصحية."
+      }
+    ],
+    "answerText": "D) Integration of healthcare providers. — التكامل بين مقدمي الخدمات الصحية."
+  },
+  {
+    "id": 101,
+    "type": "essay",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 1,
+    "difficulty": "سهل",
+    "english": "Define Primary Health Care (PHC).",
+    "arabic": "عرّف الرعاية الصحية الأولية.",
+    "answerText": "Primary Health Care is the foundation of the healthcare system and the first point of contact for individuals, families, and communities. It provides accessible, affordable, and comprehensive care close to where people live and work.",
+    "answerArabic": "الرعاية الصحية الأولية هي أساس النظام الصحي وأول نقطة اتصال للأفراد والأسر والمجتمعات، وتوفر رعاية سهلة الوصول ومناسبة التكلفة وشاملة بالقرب من أماكن معيشة الناس وعملهم."
+  },
+  {
+    "id": 102,
+    "type": "essay",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 2,
+    "difficulty": "سهل",
+    "english": "Mention the four main areas of focus of PHC.",
+    "arabic": "اذكر المجالات الأربعة الرئيسية التي تركز عليها الرعاية الصحية الأولية.",
+    "answerText": "1. Disease prevention.\n2. Health promotion.\n3. Early detection.\n4. Treatment.",
+    "answerArabic": "الوقاية من الأمراض، وتعزيز الصحة، والكشف المبكر، والعلاج."
+  },
+  {
+    "id": 103,
+    "type": "essay",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 3,
+    "difficulty": "سهل",
+    "english": "Explain health education and mention its goal.",
+    "arabic": "اشرح التثقيف الصحي واذكر هدفه.",
+    "answerText": "Health education involves educating communities about healthy lifestyles and behaviors, including healthy nutrition, smoking cessation, and physical activity. Its goal is to empower people to make informed health decisions.",
+    "answerArabic": "التثقيف الصحي هو توعية المجتمع بأنماط الحياة والسلوكيات الصحية، بما يشمل التغذية السليمة والإقلاع عن التدخين والنشاط البدني. وهدفه تمكين الناس من اتخاذ قرارات صحية واعية."
+  },
+  {
+    "id": 104,
+    "type": "essay",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 4,
+    "difficulty": "سهل",
+    "english": "Mention four examples of vaccines provided through immunization programs.",
+    "arabic": "اذكر أربعة أمثلة للتطعيمات المقدمة من خلال برامج التحصين.",
+    "answerText": "1. BCG vaccine.\n2. Polio vaccine.\n3. Measles vaccine.\n4. Influenza vaccine.",
+    "answerArabic": "تطعيم الدرن، وتطعيم شلل الأطفال، وتطعيم الحصبة، وتطعيم الإنفلونزا."
+  },
+  {
+    "id": 105,
+    "type": "essay",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 5,
+    "difficulty": "متوسط",
+    "english": "Explain the nutritional services provided by PHC.",
+    "arabic": "اشرح الخدمات الغذائية التي تقدمها الرعاية الصحية الأولية.",
+    "answerText": "1. Growth monitoring for infants and children.\n2. Nutritional counseling.\n3. Providing nutritional supplements, such as iron, folic acid, and vitamin A.\n4. Screening for malnutrition.\n5. Providing infant and child feeding programs and therapeutic foods.\n6. Food safety education and iodized salt awareness.",
+    "answerArabic": "متابعة نمو الرضع والأطفال، والإرشاد الغذائي، وتوفير المكملات مثل الحديد وحمض الفوليك وفيتامين أ، والكشف عن سوء التغذية، وبرامج تغذية الأطفال والأغذية العلاجية، والتثقيف بشأن سلامة الغذاء والملح المدعم باليود."
+  },
+  {
+    "id": 106,
+    "type": "essay",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 6,
+    "difficulty": "متوسط",
+    "english": "Explain the services and goal of maternal and child health programs.",
+    "arabic": "اشرح خدمات وهدف برامج صحة الأم والطفل.",
+    "answerText": "Maternal and child health programs provide care before, during, and after birth. Services include antenatal check-ups, vaccination, breastfeeding support, and child follow-up. The main goal is to reduce maternal and child mortality.",
+    "answerArabic": "تقدم برامج صحة الأم والطفل الرعاية قبل وأثناء وبعد الولادة، وتشمل متابعة الحمل والتطعيمات ودعم الرضاعة الطبيعية ومتابعة الطفل. والهدف الرئيسي هو تقليل وفيات الأمهات والأطفال."
+  },
+  {
+    "id": 107,
+    "type": "essay",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 7,
+    "difficulty": "متوسط",
+    "english": "Explain the importance of clean water and sanitation in PHC.",
+    "arabic": "اشرح أهمية المياه النظيفة والإصحاح البيئي في الرعاية الأولية.",
+    "answerText": "Clean water and sanitation involve providing safe drinking water, proper sewage systems, and hygiene promotion. These activities help prevent waterborne diseases such as diarrhea and cholera.",
+    "answerArabic": "تشمل المياه النظيفة والإصحاح البيئي توفير مياه شرب آمنة وأنظمة صرف صحي سليمة وتعزيز النظافة، مما يساعد على الوقاية من الأمراض المنقولة بالمياه مثل الكوليرا والإسهال الناتج عن المياه الملوثة."
+  },
+  {
+    "id": 108,
+    "type": "essay",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 8,
+    "difficulty": "متوسط",
+    "english": "Explain how PHC contributes to the prevention and control of endemic diseases.",
+    "arabic": "اشرح كيف تساهم الرعاية الأولية في الوقاية والسيطرة على الأمراض المتوطنة.",
+    "answerText": "PHC helps control common diseases through prevention programs, screening, and health campaigns. Examples listed in the lecture include malaria control, hepatitis C screening, and hypertension and diabetes campaigns.",
+    "answerArabic": "تساعد الرعاية الأولية في السيطرة على الأمراض الشائعة من خلال برامج الوقاية والمكافحة والكشف المبكر والحملات الصحية، ومن الأمثلة المذكورة في المحاضرة مكافحة الملاريا والكشف عن فيروس سي وحملات الضغط والسكر."
+  },
+  {
+    "id": 109,
+    "type": "essay",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 9,
+    "difficulty": "صعب",
+    "english": "Differentiate between appropriate treatment of common diseases and provision of essential medicines.",
+    "arabic": "فرّق بين العلاج المناسب للأمراض الشائعة وتوفير الأدوية الأساسية.",
+    "answerText": "Treatment of common diseases: Provides safe and effective treatment; prevents complications and hospital admissions; e.g., common cold and diarrhea treatment.\nProvision of essential medicines: Ensures availability of necessary medicines; maintains continuity of care and quality of life; e.g., paracetamol, insulin, and antihypertensives.",
+    "answerArabic": "علاج الأمراض الشائعة: تقديم علاج آمن وفعال، ومنع المضاعفات وتقليل دخول المستشفيات، مثل علاج البرد والإسهال.\nتوفير الأدوية الأساسية: ضمان توافر الأدوية الضرورية واستمرارية الرعاية وتحسين جودة الحياة، مثل الباراسيتامول والإنسولين وأدوية الضغط."
+  },
+  {
+    "id": 110,
+    "type": "essay",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 10,
+    "difficulty": "صعب",
+    "english": "A village has frequent diarrhea cases, malnourished children, and low vaccination coverage. Explain how PHC can address these problems.",
+    "arabic": "توجد قرية تنتشر بها حالات الإسهال وسوء التغذية بين الأطفال وانخفاض التغطية بالتطعيمات. اشرح كيف يمكن للرعاية الأولية التعامل مع هذه المشكلات.",
+    "answerText": "1. Provide safe water, sanitation, and hygiene education.\n2. Screen children for malnutrition and provide nutritional support.\n3. Organize immunization programs.\n4. Provide appropriate treatment for common illnesses.\n5. Coordinate with other sectors and involve the community.",
+    "answerArabic": "1. توفير المياه الآمنة والصرف الصحي والتوعية بالنظافة.\n2. فحص الأطفال للكشف عن سوء التغذية وتوفير الدعم الغذائي.\n3. تنظيم برامج التطعيمات.\n4. توفير العلاج المناسب للأمراض الشائعة.\n5. التنسيق مع القطاعات الأخرى وإشراك المجتمع."
+  },
+  {
+    "id": 111,
+    "type": "mcq",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 1,
+    "difficulty": "سهل",
+    "english": "What is considered the foundation of the healthcare system?",
+    "arabic": "ما الذي يعتبر أساس النظام الصحي؟",
+    "correct": "A",
+    "explanation": "الرعاية الأولية هي الأساس الذي يعتمد عليه النظام الصحي لتقديم الخدمات الأساسية للأفراد والأسر والمجتمع.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Primary health care",
+        "meaning": "الرعاية الصحية الأولية"
+      },
+      {
+        "letter": "B",
+        "text": "Secondary health care",
+        "meaning": "الرعاية الصحية الثانوية"
+      },
+      {
+        "letter": "C",
+        "text": "Tertiary health care",
+        "meaning": "الرعاية الصحية الثالثية"
+      },
+      {
+        "letter": "D",
+        "text": "Specialized hospital care",
+        "meaning": "الرعاية التخصصية بالمستشفيات"
+      }
+    ],
+    "answerText": "A) Primary health care — الرعاية الصحية الأولية"
+  },
+  {
+    "id": 112,
+    "type": "mcq",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 2,
+    "difficulty": "سهل",
+    "english": "Which ministry mainly delivers PHC services in Egypt according to the lecture?",
+    "arabic": "أي وزارة تقدم بصورة رئيسية خدمات الرعاية الأولية في مصر وفقًا للمحاضرة؟",
+    "correct": "C",
+    "explanation": "وزارة الصحة والسكان تقدم الرعاية الأولية من خلال شبكة الوحدات والمراكز الصحية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Ministry of Education",
+        "meaning": "وزارة التربية والتعليم"
+      },
+      {
+        "letter": "B",
+        "text": "Ministry of Agriculture",
+        "meaning": "وزارة الزراعة"
+      },
+      {
+        "letter": "C",
+        "text": "Ministry of Health and Population",
+        "meaning": "وزارة الصحة والسكان"
+      },
+      {
+        "letter": "D",
+        "text": "Ministry of Social Solidarity",
+        "meaning": "وزارة التضامن الاجتماعي"
+      }
+    ],
+    "answerText": "C) Ministry of Health and Population — وزارة الصحة والسكان"
+  },
+  {
+    "id": 113,
+    "type": "mcq",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 3,
+    "difficulty": "سهل",
+    "english": "Which supplement is mentioned in PHC nutritional programs?",
+    "arabic": "أي مكمل غذائي مذكور في برامج التغذية الخاصة بالرعاية الأولية؟",
+    "correct": "B",
+    "explanation": "المحاضرة ذكرت فيتامين أ والحديد وحمض الفوليك ضمن أمثلة المكملات الغذائية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Vitamin K",
+        "meaning": "فيتامين ك"
+      },
+      {
+        "letter": "B",
+        "text": "Vitamin A",
+        "meaning": "فيتامين أ"
+      },
+      {
+        "letter": "C",
+        "text": "Vitamin E",
+        "meaning": "فيتامين هـ"
+      },
+      {
+        "letter": "D",
+        "text": "Vitamin B12",
+        "meaning": "فيتامين ب12"
+      }
+    ],
+    "answerText": "B) Vitamin A — فيتامين أ"
+  },
+  {
+    "id": 114,
+    "type": "mcq",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 4,
+    "difficulty": "سهل",
+    "english": "Which vaccine is used to protect against tuberculosis?",
+    "arabic": "أي تطعيم يستخدم للوقاية من الدرن؟",
+    "correct": "D",
+    "explanation": "BCG هو لقاح الدرن، ويساعد خصوصًا في حماية الأطفال من أشكاله الشديدة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Polio vaccine",
+        "meaning": "تطعيم شلل الأطفال"
+      },
+      {
+        "letter": "B",
+        "text": "Measles vaccine",
+        "meaning": "تطعيم الحصبة"
+      },
+      {
+        "letter": "C",
+        "text": "Influenza vaccine",
+        "meaning": "تطعيم الإنفلونزا"
+      },
+      {
+        "letter": "D",
+        "text": "BCG vaccine",
+        "meaning": "تطعيم الدرن"
+      }
+    ],
+    "answerText": "D) BCG vaccine — تطعيم الدرن"
+  },
+  {
+    "id": 115,
+    "type": "mcq",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 5,
+    "difficulty": "سهل",
+    "english": "Which disease is associated with contaminated drinking water?",
+    "arabic": "أي مرض يرتبط بتلوث مياه الشرب؟",
+    "correct": "A",
+    "explanation": "الكوليرا من الأمراض التي يمكن أن تنتقل عن طريق المياه أو الأغذية الملوثة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Cholera",
+        "meaning": "الكوليرا"
+      },
+      {
+        "letter": "B",
+        "text": "Hypertension",
+        "meaning": "ارتفاع ضغط الدم"
+      },
+      {
+        "letter": "C",
+        "text": "Diabetes mellitus",
+        "meaning": "مرض السكر"
+      },
+      {
+        "letter": "D",
+        "text": "Measles",
+        "meaning": "الحصبة"
+      }
+    ],
+    "answerText": "A) Cholera — الكوليرا"
+  },
+  {
+    "id": 116,
+    "type": "mcq",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 6,
+    "difficulty": "سهل",
+    "english": "Which medicine is used in the management of diabetes when indicated?",
+    "arabic": "أي دواء يستخدم في علاج السكر عند الحاجة إليه؟",
+    "correct": "C",
+    "explanation": "الإنسولين أحد الأدوية الأساسية المستخدمة في علاج مرض السكر في الحالات التي تحتاجه.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Paracetamol",
+        "meaning": "الباراسيتامول"
+      },
+      {
+        "letter": "B",
+        "text": "Folic acid",
+        "meaning": "حمض الفوليك"
+      },
+      {
+        "letter": "C",
+        "text": "Insulin",
+        "meaning": "الإنسولين"
+      },
+      {
+        "letter": "D",
+        "text": "Vitamin A",
+        "meaning": "فيتامين أ"
+      }
+    ],
+    "answerText": "C) Insulin — الإنسولين"
+  },
+  {
+    "id": 117,
+    "type": "mcq",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 7,
+    "difficulty": "متوسط",
+    "english": "What is the main goal of health education?",
+    "arabic": "ما الهدف الرئيسي من التثقيف الصحي؟",
+    "correct": "B",
+    "explanation": "التثقيف الصحي يعطي الناس المعرفة التي تساعدهم على اختيار السلوكيات الصحية السليمة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Increasing the use of hospital equipment.",
+        "meaning": "زيادة استخدام أجهزة المستشفيات."
+      },
+      {
+        "letter": "B",
+        "text": "Enabling informed health decisions.",
+        "meaning": "تمكين الناس من اتخاذ قرارات صحية واعية."
+      },
+      {
+        "letter": "C",
+        "text": "Increasing specialized medical consultations.",
+        "meaning": "زيادة الاستشارات الطبية التخصصية."
+      },
+      {
+        "letter": "D",
+        "text": "Providing advanced laboratory investigations.",
+        "meaning": "توفير الفحوصات المعملية المتقدمة."
+      }
+    ],
+    "answerText": "B) Enabling informed health decisions. — تمكين الناس من اتخاذ قرارات صحية واعية."
+  },
+  {
+    "id": 118,
+    "type": "mcq",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 8,
+    "difficulty": "متوسط",
+    "english": "What is the primary goal of maternal and child health programs?",
+    "arabic": "ما الهدف الأساسي لبرامج صحة الأم والطفل؟",
+    "correct": "D",
+    "explanation": "رعاية الأم والطفل قبل وأثناء وبعد الولادة تساعد على تقليل المخاطر والوفيات.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Increasing specialized hospital admissions.",
+        "meaning": "زيادة دخول المستشفيات التخصصية."
+      },
+      {
+        "letter": "B",
+        "text": "Increasing the use of advanced technology.",
+        "meaning": "زيادة استخدام التكنولوجيا المتقدمة."
+      },
+      {
+        "letter": "C",
+        "text": "Increasing healthcare service charges.",
+        "meaning": "زيادة رسوم الخدمات الصحية."
+      },
+      {
+        "letter": "D",
+        "text": "Reducing maternal and child mortality.",
+        "meaning": "تقليل وفيات الأمهات والأطفال."
+      }
+    ],
+    "answerText": "D) Reducing maternal and child mortality. — تقليل وفيات الأمهات والأطفال."
+  },
+  {
+    "id": 119,
+    "type": "mcq",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 9,
+    "difficulty": "متوسط",
+    "english": "Which activity best represents intersectoral coordination?",
+    "arabic": "أي نشاط يعبر بصورة أفضل عن التنسيق بين القطاعات؟",
+    "correct": "A",
+    "explanation": "التعاون بين القطاع الصحي وقطاع المياه مثال واضح للتنسيق بين القطاعات المختلفة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "A health unit working with the water authority.",
+        "meaning": "تعاون وحدة صحية مع هيئة المياه."
+      },
+      {
+        "letter": "B",
+        "text": "A doctor regularly reviewing a diabetic patient.",
+        "meaning": "متابعة طبيب لمريض سكر بانتظام."
+      },
+      {
+        "letter": "C",
+        "text": "A nurse providing vaccines at a health unit.",
+        "meaning": "تقديم ممرض للتطعيمات بالوحدة الصحية."
+      },
+      {
+        "letter": "D",
+        "text": "A clinic reducing its consultation fees.",
+        "meaning": "تخفيض عيادة لرسوم الكشف."
+      }
+    ],
+    "answerText": "A) A health unit working with the water authority. — تعاون وحدة صحية مع هيئة المياه."
+  },
+  {
+    "id": 120,
+    "type": "mcq",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 10,
+    "difficulty": "متوسط",
+    "english": "Which activity helps identify malnutrition at an early stage?",
+    "arabic": "أي نشاط يساعد على اكتشاف سوء التغذية في مرحلة مبكرة؟",
+    "correct": "C",
+    "explanation": "متابعة وزن الطفل ونموه مع الفحص الغذائي تساعد على اكتشاف سوء التغذية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Routine vaccination",
+        "meaning": "التطعيمات الروتينية"
+      },
+      {
+        "letter": "B",
+        "text": "Blood pressure monitoring",
+        "meaning": "متابعة ضغط الدم"
+      },
+      {
+        "letter": "C",
+        "text": "Screening and growth monitoring",
+        "meaning": "الفحص ومتابعة النمو"
+      },
+      {
+        "letter": "D",
+        "text": "Respiratory disease treatment",
+        "meaning": "علاج أمراض الجهاز التنفسي"
+      }
+    ],
+    "answerText": "C) Screening and growth monitoring — الفحص ومتابعة النمو"
+  },
+  {
+    "id": 121,
+    "type": "mcq",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 11,
+    "difficulty": "متوسط",
+    "english": "What is the main purpose of controlling endemic diseases?",
+    "arabic": "ما الهدف الرئيسي من السيطرة على الأمراض المتوطنة؟",
+    "correct": "B",
+    "explanation": "برامج المكافحة والكشف المبكر تهدف إلى تقليل انتشار الأمراض والسيطرة عليها داخل المجتمع.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Increasing referrals for all common diseases.",
+        "meaning": "زيادة تحويلات جميع الأمراض الشائعة."
+      },
+      {
+        "letter": "B",
+        "text": "Controlling diseases before excessive spread.",
+        "meaning": "السيطرة على الأمراض قبل انتشارها بصورة مفرطة."
+      },
+      {
+        "letter": "C",
+        "text": "Increasing the duration of hospital admissions.",
+        "meaning": "زيادة مدة الإقامة بالمستشفيات."
+      },
+      {
+        "letter": "D",
+        "text": "Providing advanced treatment for every case.",
+        "meaning": "تقديم علاج متقدم لكل حالة."
+      }
+    ],
+    "answerText": "B) Controlling diseases before excessive spread. — السيطرة على الأمراض قبل انتشارها بصورة مفرطة."
+  },
+  {
+    "id": 122,
+    "type": "mcq",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 12,
+    "difficulty": "متوسط",
+    "english": "Which intervention can improve limited diagnostic capacity in PHC units?",
+    "arabic": "أي تدخل يمكن أن يحسن القدرة التشخيصية المحدودة في وحدات الرعاية الأولية؟",
+    "correct": "D",
+    "explanation": "نقص الإمكانيات التشخيصية يرتبط مباشرة بمحدودية الأجهزة والفحوصات المتاحة داخل الوحدة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Increasing the number of awareness posters.",
+        "meaning": "زيادة عدد ملصقات التوعية."
+      },
+      {
+        "letter": "B",
+        "text": "Expanding the geographical service area.",
+        "meaning": "توسيع النطاق الجغرافي للخدمة."
+      },
+      {
+        "letter": "C",
+        "text": "Increasing the number of vaccination campaigns.",
+        "meaning": "زيادة عدد حملات التطعيمات."
+      },
+      {
+        "letter": "D",
+        "text": "Providing appropriate laboratory equipment.",
+        "meaning": "توفير المعدات المعملية المناسبة."
+      }
+    ],
+    "answerText": "D) Providing appropriate laboratory equipment. — توفير المعدات المعملية المناسبة."
+  },
+  {
+    "id": 123,
+    "type": "mcq",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 13,
+    "difficulty": "صعب",
+    "english": "A health unit diagnoses hypertension, but patients cannot obtain their prescribed medication regularly. Which component is most directly affected?",
+    "arabic": "تشخص وحدة صحية ارتفاع ضغط الدم، لكن المرضى لا يستطيعون الحصول على أدويتهم بانتظام. أي مكون يتأثر بشكل مباشر؟",
+    "correct": "A",
+    "explanation": "السؤال يركز على عدم توافر الأدوية بصورة مستمرة، وليس على خطأ في التشخيص أو اختيار العلاج.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Provision of essential medicines",
+        "meaning": "توفير الأدوية الأساسية"
+      },
+      {
+        "letter": "B",
+        "text": "Appropriate treatment of common diseases",
+        "meaning": "العلاج المناسب للأمراض الشائعة"
+      },
+      {
+        "letter": "C",
+        "text": "Prevention and control of endemic diseases",
+        "meaning": "الوقاية والسيطرة على الأمراض المتوطنة"
+      },
+      {
+        "letter": "D",
+        "text": "Health education and awareness",
+        "meaning": "التثقيف والتوعية الصحية"
+      }
+    ],
+    "answerText": "A) Provision of essential medicines — توفير الأدوية الأساسية"
+  },
+  {
+    "id": 124,
+    "type": "mcq",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 14,
+    "difficulty": "صعب",
+    "english": "A health unit treats patients with diarrhea, but the village's drinking water remains contaminated. Which component should be strengthened to address the underlying problem?",
+    "arabic": "تعالج الوحدة الصحية مرضى الإسهال، لكن مياه الشرب في القرية ما زالت ملوثة. أي مكون يجب تقويته لمعالجة السبب الأساسي؟",
+    "correct": "C",
+    "explanation": "علاج الإسهال يتعامل مع المرض بعد حدوثه، أما معالجة تلوث المياه فتتعامل مع السبب الأساسي للمشكلة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Provision of essential medicines",
+        "meaning": "توفير الأدوية الأساسية"
+      },
+      {
+        "letter": "B",
+        "text": "Appropriate treatment of common diseases",
+        "meaning": "العلاج المناسب للأمراض الشائعة"
+      },
+      {
+        "letter": "C",
+        "text": "Clean water and sanitation",
+        "meaning": "المياه النظيفة والإصحاح البيئي"
+      },
+      {
+        "letter": "D",
+        "text": "Nutrition and food supply",
+        "meaning": "التغذية والإمداد الغذائي"
+      }
+    ],
+    "answerText": "C) Clean water and sanitation — المياه النظيفة والإصحاح البيئي"
+  },
+  {
+    "id": 125,
+    "type": "mcq",
+    "chapter": 5,
+    "chapterTitle": "Primary Health Care (PHC)",
+    "number": 15,
+    "difficulty": "صعب",
+    "english": "One health unit provides excellent services, while another similar unit provides poor services. Which PHC challenge does this illustrate?",
+    "arabic": "تقدم إحدى الوحدات الصحية خدمات ممتازة، بينما تقدم وحدة مماثلة خدمات ضعيفة. أي تحدٍ للرعاية الأولية يوضحه ذلك؟",
+    "correct": "B",
+    "explanation": "المشكلة هي اختلاف مستوى جودة الخدمات بين الوحدات الصحية، وليس نقص خدمة محددة داخلها.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Limited diagnostic capacity",
+        "meaning": "محدودية القدرة التشخيصية"
+      },
+      {
+        "letter": "B",
+        "text": "Variability in service quality",
+        "meaning": "تفاوت جودة الخدمات"
+      },
+      {
+        "letter": "C",
+        "text": "Weak referral feedback",
+        "meaning": "ضعف المعلومات الراجعة بعد الإحالة"
+      },
+      {
+        "letter": "D",
+        "text": "Community preference for hospitals",
+        "meaning": "تفضيل المجتمع للمستشفيات"
+      }
+    ],
+    "answerText": "B) Variability in service quality — تفاوت جودة الخدمات"
+  }
+];
+
+const STORAGE_STATE = 'healthSystem125StateV1';
+const STORAGE_MASTERED = 'healthSystem125MasteredV1';
+const STORAGE_SAVED = 'healthSystem125SavedReviewV1';
+const byId = new Map(QUESTIONS.map(q => [q.id, q]));
+const state = new Map();
+let mastered = new Set();
+let savedReview = new Set();
+let savedOrder = [];
+let orders = {
+  mcq: QUESTIONS.filter(q => q.type === 'mcq').map(q => q.id),
+  essay: QUESTIONS.filter(q => q.type === 'essay').map(q => q.id)
+};
+let mistakesOrder = [];
+let mistakesMode = 'review';
+let currentQuestionId = null;
+const visibleTranslations = new Set();
+
+const els = {
+  mcqList: document.getElementById('mcqList'),
+  essayList: document.getElementById('essayList'),
+  mistakesList: document.getElementById('mistakesList'),
+  savedList: document.getElementById('savedList'),
+  scoreBox: document.getElementById('scoreBox'),
+  wrongBox: document.getElementById('wrongBox'),
+  savedBox: document.getElementById('savedBox'),
+  progressBar: document.getElementById('progressBar'),
+  searchBox: document.getElementById('searchBox'),
+  mcqCount: document.getElementById('mcqCount'),
+  essayCount: document.getElementById('essayCount'),
+  mistakesCount: document.getElementById('mistakesCount'),
+  savedCount: document.getElementById('savedCount'),
+  totalCount: document.getElementById('totalCount'),
+  essayTotal: document.getElementById('essayTotal'),
+  mcqTotal: document.getElementById('mcqTotal'),
+  dashWrongCount: document.getElementById('dashWrongCount'),
+  dashLastWrong: document.getElementById('dashLastWrong'),
+  mapDrawer: document.getElementById('mapDrawer'),
+  mapGrid: document.getElementById('mapGrid'),
+  toastWrap: document.getElementById('toastWrap')
+};
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+}
+function qKind(q) { return q.type === 'mcq' ? 'اختيار' : 'مقالي'; }
+function choiceLabel(q, value) {
+  if (!q) return String(value ?? '');
+  if (q.type === 'essay') return 'تمت المراجعة';
+  const c = (q.choices || []).find(x => String(x.letter) === String(value));
+  if (!c) return String(value ?? '');
+  return `${c.letter}) ${c.text}${c.meaning ? ' - ' + c.meaning : ''}`;
+}
+function translationClass(q) { return visibleTranslations.has(q.id) ? ' translations-visible' : ''; }
+function translationButton(q) {
+  const open = visibleTranslations.has(q.id);
+  return `<button type="button" class="small-btn translation-toggle" data-translation="${q.id}" aria-expanded="${open}">${open ? 'إخفاء الترجمة' : 'إظهار الترجمة'}</button>`;
+}
+function answerLabelHtml(q, value) {
+  const c = (q.choices || []).find(x => String(x.letter) === String(value));
+  if (!c) return esc(value);
+  return `<span dir="ltr">${esc(c.letter)}) ${esc(c.text)}</span>${c.meaning ? `<span class="translation-only answer-translation" lang="ar">${esc(c.meaning)}</span>` : ''}`;
+}
+function cardStatus(q) {
+  const st = state.get(q.id);
+  if (q.type === 'essay') return `<span class="status ${st ? 'correct' : ''}">${st ? '✅ تمت المراجعة' : 'لم يُراجع بعد'}</span>`;
+  if (!st) return '<span class="status">لم تُجب بعد</span>';
+  return `<span class="status ${st.ok ? 'correct' : 'wrong'}">${st.ok ? '✅ إجابة صحيحة' : '❌ إجابة غير صحيحة'}</span>`;
+}
+function saveButton(q) {
+  const active = savedReview.has(q.id);
+  return `<button class="small-btn review-star ${active ? 'active' : ''}" data-save-review="${q.id}">${active ? '⭐ محفوظ للمراجعة' : '⭐ أضف إلى المراجعة'}</button>`;
+}
+function optionHtml(q, value, label, meaning = '') {
+  return `<button class="option" data-q="${q.id}" data-value="${esc(value)}">
+    <span class="option-letter">${esc(label)}</span>
+    <span class="option-main">${q.type === 'mcq' ? `<span class="option-en">${esc(meaning.text)}</span>` : esc(meaning.text)}</span>
+    <span class="choice-mark" aria-hidden="true"></span>
+    ${q.type === 'mcq' ? `<span class="meaning translation-only" lang="ar">المعنى: ${esc(meaning.meaning || '-')}</span>` : ''}
+  </button>`;
+}
+function essayAnswer(q) {
+  return `<div class="q-block"><div class="label">Model answer</div><div class="en multiline">${esc(q.answerText)}</div></div><div class="q-block translation-only"><div class="label">ترجمة الإجابة</div><div class="ar multiline">${esc(q.answerArabic)}</div></div>`;
+}
+function questionMeta(q) { return `صفحة ${q.chapter} · ${q.chapterTitle} · ${q.difficulty}`; }
+function renderEssay(q, saved = false) {
+  const st = state.get(q.id);
+  return `<article class="card${translationClass(q)}" id="${saved?'saved':'q'}-${q.id}" data-id="${q.id}" data-type="${saved?'saved':'essay'}" data-text="${esc((q.id+' '+q.english+' '+q.arabic+' '+q.answerText+' '+q.answerArabic+' '+questionMeta(q)).toLowerCase())}">
+    <div class="card-header"><span class="badge">سؤال ${q.id} · مقالي</span>${cardStatus(q)}</div>
+    <div class="card-body"><div class="chapter-meta">${esc(questionMeta(q))}</div>
+      <div class="q-block"><div class="label">English question</div><div class="en">${esc(q.english)}</div></div>
+      ${translationButton(q)}
+      <div class="q-block translation-only"><div class="label">ترجمة السؤال</div><div class="ar">${esc(q.arabic)}</div></div>
+      <div class="card-actions">${saved?`<button class="small-btn danger" data-save-remove="${q.id}">إزالة من المراجعة</button><button class="small-btn" data-jump-question="${q.id}">افتح السؤال الأصلي</button>`:saveButton(q)+`<button class="small-btn" data-reveal="${q.id}">إظهار / إخفاء الإجابة</button><button class="small-btn success" data-essay-done="${q.id}">${st?'إلغاء علامة المراجعة':'تمت المراجعة'}</button>`}</div>
+      <div class="reveal ${saved?'show':''}" id="${saved?'saved-reveal':'reveal'}-${q.id}">${essayAnswer(q)}</div>
+    </div></article>`;
+}
+function renderQuestion(q) {
+  if (q.type === 'essay') return renderEssay(q);
+  let optionsHtml = '';
+  if (q.type === 'mcq') {
+    optionsHtml = (q.choices || []).map(c => optionHtml(q, c.letter, c.letter, c)).join('');
+  } else {
+    optionsHtml = optionHtml(q, 'True', 'T', {text:'True - صح'}) + optionHtml(q, 'False', 'F', {text:'False - خطأ'});
+  }
+  return `<article class="card${translationClass(q)}" id="q-${q.id}" data-id="${q.id}" data-type="${q.type}" data-text="${esc((q.id + ' ' + q.english + ' ' + q.arabic + ' ' + q.answerText + ' ' + questionMeta(q)).toLowerCase())}">
+    <div class="card-header"><span class="badge">سؤال ${q.id} · ${qKind(q)}</span>${cardStatus(q)}</div>
+    <div class="card-body">
+      <div class="chapter-meta">${esc(questionMeta(q))}</div>
+      <div class="q-block"><div class="label">English question</div><div class="en">${esc(q.english)}</div></div>
+      ${translationButton(q)}
+      <div class="q-block translation-only"><div class="label">ترجمة السؤال</div><div class="ar">${esc(q.arabic)}</div></div>
+      <div class="options">${optionsHtml}</div>
+      <div class="card-actions">
+        ${saveButton(q)}
+        <button class="small-btn" data-reveal="${q.id}">إظهار الشرح</button>
+      </div>
+      <div class="reveal" id="reveal-${q.id}">
+        <div class="answer">ليه دي الإجابة الصح؟</div>
+        <div class="answer-box correct-answer">الإجابة الصحيحة: ${answerLabelHtml(q, q.correct)}</div>
+        <div class="explanation">${esc(q.explanation)}</div>
+      </div>
+    </div>
+  </article>`;
+}
+function getWrongIds() {
+  return [...state.entries()].filter(([id, st]) => st && !st.ok && !mastered.has(Number(id))).map(([id]) => Number(id)).filter(id => byId.has(id));
+}
+function syncMistakesOrder() {
+  const wrongIds = getWrongIds();
+  mistakesOrder = mistakesOrder.filter(id => wrongIds.includes(id));
+  wrongIds.forEach(id => { if (!mistakesOrder.includes(id)) mistakesOrder.push(id); });
+}
+function getSavedIds() {
+  savedOrder = savedOrder.filter(id => savedReview.has(id) && byId.has(id));
+  [...savedReview].forEach(id => { if (!savedOrder.includes(id) && byId.has(id)) savedOrder.push(id); });
+  return savedOrder;
+}
+function renderMistakeCard(q, st) {
+  if (!q || !st) return '';
+  const userAnswer = choiceLabel(q, st.value);
+  return `<article class="card${translationClass(q)}" id="mistake-${q.id}" data-id="${q.id}" data-type="mistake" data-text="${esc((q.id + ' ' + q.english + ' ' + q.arabic + ' ' + userAnswer + ' ' + q.answerText).toLowerCase())}">
+    <div class="card-header"><span class="badge wrong-badge">سؤال ${q.id} · خطأ محفوظ</span><span class="status wrong">❌ يحتاج مراجعة</span></div>
+    <div class="card-body">
+      <div class="chapter-meta">${esc(questionMeta(q))}</div>
+      <div class="q-block"><div class="label">English question</div><div class="en">${esc(q.english)}</div></div>
+      ${translationButton(q)}
+      <div class="q-block translation-only"><div class="label">ترجمة السؤال</div><div class="ar">${esc(q.arabic)}</div></div>
+      <div class="q-block"><div class="label">إجابتك</div><div class="answer-box user-wrong">❌ ${answerLabelHtml(q, st.value)}</div></div>
+      <div class="q-block"><div class="label">الإجابة الصحيحة</div><div class="answer-box correct-answer">✅ ${answerLabelHtml(q, q.correct)}</div></div>
+      <div class="reveal show"><div class="answer">ليه دي الإجابة الصح؟</div><div class="explanation">${esc(q.explanation)}</div></div>
+      <div class="card-actions">
+        ${saveButton(q)}
+        <button class="small-btn success" data-mastered="${q.id}">أتقنته</button>
+        <button class="small-btn" data-jump-question="${q.id}">افتح السؤال الأصلي</button>
+      </div>
+    </div>
+  </article>`;
+}
+function renderSavedCard(q) {
+  if (!q) return '';
+  if (q.type === 'essay') return renderEssay(q, true);
+  const st = state.get(q.id);
+  return `<article class="card${translationClass(q)}" id="saved-${q.id}" data-id="${q.id}" data-type="saved" data-text="${esc((q.id + ' ' + q.english + ' ' + q.arabic + ' ' + q.answerText + ' ' + questionMeta(q)).toLowerCase())}">
+    <div class="card-header"><span class="badge">⭐ سؤال ${q.id} · محفوظ للمراجعة</span>${cardStatus(q)}</div>
+    <div class="card-body">
+      <div class="chapter-meta">${esc(questionMeta(q))}</div>
+      <div class="q-block"><div class="label">English question</div><div class="en">${esc(q.english)}</div></div>
+      ${translationButton(q)}
+      <div class="q-block translation-only"><div class="label">ترجمة السؤال</div><div class="ar">${esc(q.arabic)}</div></div>
+      ${st ? `<div class="q-block"><div class="label">إجابتك الحالية</div><div class="answer-box ${st.ok ? 'correct-answer' : 'user-wrong'}">${st.ok ? '✅' : '❌'} ${answerLabelHtml(q, st.value)}</div></div>` : ''}
+      <div class="reveal show"><div class="answer">ليه دي الإجابة الصح؟</div><div class="answer-box correct-answer">الإجابة الصحيحة: ${answerLabelHtml(q, q.correct)}</div><div class="explanation">${esc(q.explanation)}</div></div>
+      <div class="card-actions">
+        <button class="small-btn danger" data-save-remove="${q.id}">إزالة من المراجعة</button>
+        <button class="small-btn" data-jump-question="${q.id}">افتح السؤال الأصلي</button>
+      </div>
+    </div>
+  </article>`;
+}
+function renderMistakes() {
+  syncMistakesOrder();
+  const wrongIds = mistakesOrder;
+  const lastWrong = wrongIds.length ? wrongIds[wrongIds.length - 1] : null;
+  if (els.dashWrongCount) els.dashWrongCount.textContent = wrongIds.length;
+  if (els.dashLastWrong) els.dashLastWrong.textContent = lastWrong ? `سؤال ${lastWrong}` : 'لا يوجد';
+  let html = '';
+  if (mistakesMode === 'test') {
+    html = wrongIds.map(id => renderQuestion(byId.get(id)).replace(`id="q-${id}"`, `id="retry-${id}"`).replace(`id="reveal-${id}"`, `id="retry-reveal-${id}"`)).join('');
+  } else {
+    html = wrongIds.map(id => renderMistakeCard(byId.get(id), state.get(id))).join('');
+  }
+  els.mistakesList.innerHTML = html || '<div class="empty">لا توجد أسئلة أخطأت فيها حاليًا.</div>';
+  els.mistakesCount.textContent = `${wrongIds.length} سؤال`;
+  applyStoredStateToDom(false);
+  updateScore();
+}
+function renderSaved() {
+  const ids = getSavedIds();
+  els.savedList.innerHTML = ids.map(id => renderSavedCard(byId.get(id))).join('') || '<div class="empty">لا توجد أسئلة محفوظة للمراجعة حاليًا.</div>';
+  els.savedCount.textContent = `${ids.length} سؤال`;
+  if (els.savedBox) els.savedBox.textContent = ids.length;
+}
+function renderAll() {
+  const mcq = orders.mcq.map(id => byId.get(id)).filter(Boolean);
+  const essay = orders.essay.map(id => byId.get(id)).filter(Boolean);
+  els.mcqList.innerHTML = mcq.length
+    ? mcq.map(renderQuestion).join('')
+    : '<div class="empty">لا توجد أسئلة اختيار من متعدد حاليًا. أضف أسئلة جديدة داخل متغير QUESTIONS.</div>';
+  els.essayList.innerHTML = essay.length
+    ? essay.map(renderQuestion).join('')
+    : '<div class="empty">لا توجد أسئلة مقالية حاليًا.</div>';
+  els.mcqCount.textContent = `${mcq.length} سؤال`;
+  els.essayCount.textContent = `${essay.length} سؤال`;
+  els.totalCount.textContent = QUESTIONS.length;
+  els.essayTotal.textContent = QUESTIONS.filter(q => q.type === 'essay').length;
+  els.mcqTotal.textContent = QUESTIONS.filter(q => q.type === 'mcq').length;
+  renderSaved();
+  renderMistakes();
+  renderQuestionMap();
+  applyStoredStateToDom();
+  filterQuestions();
+}
+function applyStoredStateToDom(shouldUpdateScore = true) {
+  document.querySelectorAll('.option').forEach(btn => {
+    const qid = Number(btn.dataset.q);
+    const q = byId.get(qid);
+    const st = state.get(qid);
+    btn.disabled = false;
+    btn.classList.remove('correct','wrong','selected');
+    if (st && q && !btn.closest('[id^="retry-"]')) {
+      if (btn.dataset.value === q.correct) btn.classList.add('correct');
+      if (btn.dataset.value === String(st.value)) btn.classList.add('selected');
+      if (btn.dataset.value === String(st.value) && !st.ok) btn.classList.add('wrong');
+    }
+  });
+  document.querySelectorAll('.reveal').forEach(div => {
+    const id = div.id || '';
+    if (!id.startsWith('reveal-')) return;
+    const qid = Number(id.replace('reveal-',''));
+    div.classList.toggle('show', !!state.get(qid));
+  });
+  document.querySelectorAll('.card[data-type="mcq"], .card[data-type="essay"], .card[data-type="saved"]').forEach(card => {
+    const qid = Number(card.dataset.id);
+    const q = byId.get(qid);
+    const headerStatus = card.querySelector('.status');
+    if (q && headerStatus) headerStatus.outerHTML = cardStatus(q);
+  });
+  document.querySelectorAll('[data-save-review]').forEach(btn => {
+    const qid = Number(btn.dataset.saveReview);
+    const active = savedReview.has(qid);
+    btn.classList.toggle('active', active);
+    btn.textContent = active ? '⭐ محفوظ للمراجعة' : '⭐ أضف إلى المراجعة';
+  });
+  updateQuestionMap();
+  if (shouldUpdateScore) updateScore();
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_STATE, JSON.stringify([...state.entries()]));
+  localStorage.setItem(STORAGE_MASTERED, JSON.stringify([...mastered]));
+  localStorage.setItem(STORAGE_SAVED, JSON.stringify({ids:[...savedReview], order:savedOrder})); } catch(e) {}
+}
+function showToast(message, type = 'info') {
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.textContent = message;
+  els.toastWrap.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(8px)';
+    setTimeout(() => toast.remove(), 220);
+  }, 2600);
+}
+function answer(qid, value) {
+  const q = byId.get(qid);
+  if (!q) return;
+  const old = state.get(qid);
+  const ok = String(value) === String(q.correct);
+  state.set(qid, {value, ok});
+  if (ok) mastered.delete(qid);
+  if (!ok && old?.ok) mastered.delete(qid);
+  saveState();
+  applyStoredStateToDom();
+  renderMistakes();
+  renderSaved();
+  filterQuestions();
+  showToast(ok ? '✅ إجابة صحيحة' : '❌ إجابة خاطئة، أضيفت إلى أسئلة أخطأت فيها', ok ? 'success' : 'error');
+}
+function markMastered(qid) {
+  mastered.add(Number(qid));
+  saveState();
+  renderMistakes();
+  updateQuestionMap();
+  filterQuestions();
+  showToast('✅ تم إزالة السؤال من قائمة الأخطاء', 'success');
+}
+function toggleSaveReview(qid) {
+  qid = Number(qid);
+  if (!byId.has(qid)) return;
+  if (savedReview.has(qid)) {
+    savedReview.delete(qid);
+    savedOrder = savedOrder.filter(id => id !== qid);
+    showToast('تم إزالة السؤال من المراجعة', 'warning');
+  } else {
+    savedReview.add(qid);
+    if (!savedOrder.includes(qid)) savedOrder.push(qid);
+    showToast('⭐ تم حفظ السؤال للمراجعة', 'warning');
+  }
+  saveState();
+  renderSaved();
+  applyStoredStateToDom();
+  updateQuestionMap();
+  filterQuestions();
+}
+function removeSaved(qid) {
+  qid = Number(qid);
+  savedReview.delete(qid);
+  savedOrder = savedOrder.filter(id => id !== qid);
+  saveState();
+  renderSaved();
+  applyStoredStateToDom();
+  updateQuestionMap();
+  filterQuestions();
+  showToast('تم إزالة السؤال من تبويب المراجعة', 'warning');
+}
+function updateScore() {
+  const answered = state.size;
+  const mcqAnswered = [...state.entries()].filter(([id]) => byId.get(id)?.type === "mcq");
+  const correct = mcqAnswered.filter(([,x]) => x.ok).length;
+  const wrong = getWrongIds().length;
+  els.scoreBox.textContent = `${correct} / ${mcqAnswered.length}`;
+  els.wrongBox.textContent = wrong;
+  if (els.savedBox) els.savedBox.textContent = getSavedIds().length;
+  const pct = QUESTIONS.length ? (answered / QUESTIONS.length) * 100 : 0;
+  els.progressBar.style.width = pct.toFixed(1) + '%';
+}
+function filterQuestions() {
+  const needle = els.searchBox.value.trim().toLowerCase();
+  const chapter = document.getElementById("chapterFilter").value;
+  ['mcqList','essayList','mistakesList','savedList'].forEach(listId => {
+    const list = els[listId];
+    if (!list) return;
+    let visible = 0;
+    list.querySelectorAll('.card').forEach(card => {
+      const show = (!needle || card.dataset.text.includes(needle)) && (!chapter || String(byId.get(Number(card.dataset.id))?.chapter) === chapter);
+      card.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+    let empty = list.querySelector('.empty.search-empty');
+    const hasCards = list.querySelectorAll('.card').length > 0;
+    if (hasCards && !visible) {
+      if (!empty) {
+        empty = document.createElement('div');
+        empty.className = 'empty search-empty';
+        empty.textContent = 'لا توجد أسئلة مطابقة للبحث.';
+        list.appendChild(empty);
+      }
+    } else if (empty) empty.remove();
+  });
+}
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+function shuffleActiveTab() {
+  const active = document.querySelector('.tab-btn.active')?.dataset.tab || 'mcq';
+  if (active === 'mcq' || active === 'essay') {
+    orders[active] = shuffleArray(orders[active]);
+    renderAll();
+  } else if (active === 'mistakes') {
+    mistakesOrder = shuffleArray(mistakesOrder);
+    renderMistakes();
+    filterQuestions();
+  } else if (active === 'saved') {
+    savedOrder = shuffleArray(getSavedIds());
+    renderSaved();
+    filterQuestions();
+  }
+  showToast('🔀 تم خلط ترتيب الأسئلة', 'info');
+}
+function switchTab(tabName, scrollTop = true) {
+  const tab = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
+  if (!tab) return;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  tab.classList.add('active');
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(tabName)?.classList.add('active');
+  filterQuestions();
+  if (scrollTop) window.scrollTo({top: 0, behavior: 'smooth'});
+  setTimeout(updateCurrentFromViewport, 80);
+}
+function jumpToQuestion(qid) {
+  const q = byId.get(Number(qid));
+  if (!q) return;
+  els.searchBox.value = "";
+  document.getElementById("chapterFilter").value = "";
+  switchTab(q.type, false);
+  const target = document.getElementById(`q-${q.id}`);
+  if (target) {
+    currentQuestionId = q.id;
+    target.scrollIntoView({behavior: 'smooth', block: 'center'});
+    target.classList.add('pulse');
+    setTimeout(() => target.classList.remove('pulse'), 900);
+    updateQuestionMap();
+  }
+  closeMap();
+}
+function renderQuestionMap() {
+  if (!els.mapGrid) return;
+  els.mapGrid.innerHTML = QUESTIONS.map(q => `<button class="map-q" data-map-q="${q.id}" title="سؤال ${q.id}">${q.id}</button>`).join('');
+  updateQuestionMap();
+}
+function updateQuestionMap() {
+  if (!els.mapGrid) return;
+  els.mapGrid.querySelectorAll('.map-q').forEach(btn => {
+    const qid = Number(btn.dataset.mapQ);
+    const st = state.get(qid);
+    btn.classList.remove('correct','wrong','current','saved');
+    if (st?.ok) btn.classList.add('correct');
+    else if (st && !st.ok && !mastered.has(qid)) btn.classList.add('wrong');
+    if (currentQuestionId === qid) btn.classList.add('current');
+    if (savedReview.has(qid)) btn.classList.add('saved');
+  });
+}
+function openMap() {
+  els.mapDrawer.classList.add('open');
+  els.mapDrawer.setAttribute('aria-hidden','false');
+  updateQuestionMap();
+}
+function closeMap() {
+  els.mapDrawer.classList.remove('open');
+  els.mapDrawer.setAttribute('aria-hidden','true');
+}
+function updateCurrentFromViewport() {
+  const activeSection = document.querySelector('.section.active');
+  if (!activeSection) return;
+  const cards = [...activeSection.querySelectorAll('.card[data-id]:not(.hidden)')];
+  if (!cards.length) return;
+  let best = cards[0], bestDistance = Infinity;
+  cards.forEach(card => {
+    const rect = card.getBoundingClientRect();
+    const distance = Math.abs(rect.top - 120);
+    if (rect.bottom > 80 && rect.top < window.innerHeight && distance < bestDistance) {
+      best = card;
+      bestDistance = distance;
+    }
+  });
+  const id = Number(best.dataset.id);
+  if (byId.has(id) && id !== currentQuestionId) {
+    currentQuestionId = id;
+    updateQuestionMap();
+  }
+}
+let scrollTimer = null;
+window.addEventListener('scroll', () => {
+  clearTimeout(scrollTimer);
+  scrollTimer = setTimeout(updateCurrentFromViewport, 70);
+}, {passive: true});
+
+document.addEventListener('click', e => {
+  const translation = e.target.closest('[data-translation]');
+  if (translation) {
+    const id = Number(translation.dataset.translation);
+    const open = !visibleTranslations.has(id);
+    if (open) visibleTranslations.add(id); else visibleTranslations.delete(id);
+    document.querySelectorAll(`.card[data-id="${id}"]`).forEach(card => {
+      card.classList.toggle('translations-visible', open);
+      const button = card.querySelector('[data-translation]');
+      if (button) {
+        button.setAttribute('aria-expanded', String(open));
+        button.textContent = open ? 'إخفاء الترجمة' : 'إظهار الترجمة';
+      }
+    });
+    return;
+  }
+  const essayDone = e.target.closest('[data-essay-done]');
+  if (essayDone) {
+    const id = Number(essayDone.dataset.essayDone);
+    if (state.has(id)) state.delete(id); else state.set(id, {value:'reviewed',ok:true});
+    essayDone.textContent = state.has(id) ? 'إلغاء علامة المراجعة' : 'تمت المراجعة';
+    saveState(); applyStoredStateToDom(); renderSaved(); filterQuestions();
+  }
+  const opt = e.target.closest('.option');
+  if (opt) {
+    const id = Number(opt.dataset.q), retry = !!opt.closest('[id^="retry-"]');
+    answer(id, opt.dataset.value);
+    if (retry) {
+      const card = document.getElementById(`retry-${id}`), q = byId.get(id), st = state.get(id);
+      if (card && st) {
+        card.querySelectorAll('.option').forEach(btn => { if(btn.dataset.value===q.correct) btn.classList.add('correct'); if(btn.dataset.value===st.value && !st.ok) btn.classList.add('wrong'); });
+        card.querySelector('.reveal')?.classList.add('show');
+      }
+    }
+  }
+
+  const reveal = e.target.closest('[data-reveal]');
+  if (reveal) reveal.closest('.card')?.querySelector('.reveal')?.classList.toggle('show');
+
+  const masteredBtn = e.target.closest('[data-mastered]');
+  if (masteredBtn) markMastered(Number(masteredBtn.dataset.mastered));
+
+  const saveBtn = e.target.closest('[data-save-review]');
+  if (saveBtn) toggleSaveReview(Number(saveBtn.dataset.saveReview));
+
+  const removeSavedBtn = e.target.closest('[data-save-remove]');
+  if (removeSavedBtn) removeSaved(Number(removeSavedBtn.dataset.saveRemove));
+
+  const jumpBtn = e.target.closest('[data-jump-question]');
+  if (jumpBtn) jumpToQuestion(Number(jumpBtn.dataset.jumpQuestion));
+
+  const mapBtn = e.target.closest('[data-map-q]');
+  if (mapBtn) jumpToQuestion(Number(mapBtn.dataset.mapQ));
+
+  const tab = e.target.closest('.tab-btn');
+  if (tab) switchTab(tab.dataset.tab);
+});
+
+els.searchBox.addEventListener('input', filterQuestions);
+document.getElementById('chapterFilter').addEventListener('change', filterQuestions);
+document.getElementById('shuffleBtn').addEventListener('click', shuffleActiveTab);
+document.getElementById('mapBtn').addEventListener('click', openMap);
+document.getElementById('closeMapBtn').addEventListener('click', closeMap);
+els.mapDrawer.addEventListener('click', e => { if (e.target === els.mapDrawer) closeMap(); });
+
+document.getElementById('reviewMistakesBtn').addEventListener('click', () => {
+  mistakesMode = 'review';
+  switchTab('mistakes');
+  renderMistakes();
+  showToast('تم فتح مراجعة الأخطاء', 'info');
+});
+document.getElementById('testMistakesBtn').addEventListener('click', () => {
+  mistakesMode = 'test';
+  switchTab('mistakes');
+  renderMistakes();
+  showToast('اختبر نفسك في الأسئلة الغلط فقط', 'info');
+});
+document.getElementById('clearMasteredBtn').addEventListener('click', () => {
+  const wrongIds = getWrongIds();
+  if (!wrongIds.length) {
+    showToast('لا توجد أخطاء لمسحها حاليًا', 'info');
+    return;
+  }
+  if (confirm('هل تريد إزالة كل الأسئلة الموجودة حاليًا في قسم الأخطاء؟')) {
+    wrongIds.forEach(id => mastered.add(id));
+    saveState();
+    renderMistakes();
+    updateQuestionMap();
+    showToast('تم مسح أسئلة الأخطاء من القائمة', 'success');
+  }
+});
+
+function resetOrdersToDefault() {
+  orders = {
+    mcq: QUESTIONS.filter(q => q.type === 'mcq').map(q => q.id),
+    essay: QUESTIONS.filter(q => q.type === 'essay').map(q => q.id)
+  };
+}
+function openResetDialog() {
+  const overlay = document.getElementById('resetOverlay');
+  if (!overlay) return;
+  overlay.classList.add('show');
+  overlay.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('dialog-open');
+}
+function closeResetDialog() {
+  const overlay = document.getElementById('resetOverlay');
+  if (!overlay) return;
+  overlay.classList.remove('show');
+  overlay.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('dialog-open');
+}
+function resetAllData() {
+  visibleTranslations.clear();
+  state.clear();
+  mastered.clear();
+  savedReview.clear();
+  savedOrder = [];
+  mistakesOrder = [];
+  resetOrdersToDefault();
+  try { localStorage.removeItem(STORAGE_STATE);
+  localStorage.removeItem(STORAGE_MASTERED);
+  localStorage.removeItem(STORAGE_SAVED); } catch(e) {}
+  if (els.searchBox) els.searchBox.value = '';
+  renderAll();
+  showToast('تم مسح كل البيانات والبدء من جديد', 'warning');
+}
+function resetExamOnly() {
+  visibleTranslations.clear();
+  state.clear();
+  mastered.clear();
+  mistakesOrder = [];
+  resetOrdersToDefault();
+  if (els.searchBox) els.searchBox.value = '';
+  saveState();
+  renderAll();
+  showToast('تمت إعادة الاختبار مع الحفاظ على أسئلة المراجعة', 'info');
+}
+function clearMistakesOnly() {
+  const wrongIds = getWrongIds();
+  if (!wrongIds.length) {
+    showToast('لا توجد أسئلة أخطاء لمسحها حاليًا', 'info');
+    return;
+  }
+  wrongIds.forEach(id => mastered.add(Number(id)));
+  mistakesOrder = [];
+  saveState();
+  renderMistakes();
+  updateScore();
+  updateQuestionMap();
+  filterQuestions();
+  showToast('تم مسح أسئلة الأخطاء فقط', 'warning');
+}
+function handleResetAction(action) {
+  closeResetDialog();
+  if (action === 'all') resetAllData();
+  if (action === 'exam-only') resetExamOnly();
+  if (action === 'mistakes-only') clearMistakesOnly();
+}
+document.getElementById('resetBtn').addEventListener('click', openResetDialog);
+document.getElementById('closeResetDialog')?.addEventListener('click', closeResetDialog);
+document.getElementById('resetOverlay')?.addEventListener('click', e => {
+  if (e.target.id === 'resetOverlay') closeResetDialog();
+});
+document.querySelectorAll('[data-reset-action]').forEach(btn => {
+  btn.addEventListener('click', () => handleResetAction(btn.dataset.resetAction));
+});
+document.getElementById('showAllBtn').addEventListener('click', () => {
+  document.querySelectorAll('.reveal').forEach(div => div.classList.add('show'));
+  showToast('تم إظهار كل الإجابات', 'info');
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeMap(); closeResetDialog(); }
+});
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_STATE) || '[]');
+  saved.forEach(([id, val]) => state.set(Number(id), val));
+  mastered = new Set(JSON.parse(localStorage.getItem(STORAGE_MASTERED) || '[]').map(Number));
+  const savedRaw = JSON.parse(localStorage.getItem(STORAGE_SAVED) || '{"ids":[],"order":[]}');
+  savedReview = new Set((savedRaw.ids || []).map(Number));
+  savedOrder = (savedRaw.order || []).map(Number).filter(id => savedReview.has(id));
+  [...savedReview].forEach(id => { if (!savedOrder.includes(id)) savedOrder.push(id); });
+} catch (e) {}
+
+
+
+// Mobile smart toolbar: hidden while scrolling down, visible when scrolling up.
+(function setupMobileScrollUi(){
+  const toolbar = document.querySelector('.toolbar');
+  const backTopBtn = document.getElementById('backTopBtn');
+  let lastY = window.scrollY || 0;
+  let ticking = false;
+
+  function update() {
+    const y = window.scrollY || 0;
+    const goingDown = y > lastY + 8;
+    const goingUp = y < lastY - 8;
+
+    if (toolbar) {
+      if (y < 80 || goingUp) toolbar.classList.remove('toolbar-hidden');
+      else if (goingDown && y > 180) toolbar.classList.add('toolbar-hidden');
+    }
+    if (backTopBtn) backTopBtn.classList.toggle('show', y > 360);
+
+    lastY = y;
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  if (backTopBtn) {
+    backTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (toolbar) toolbar.classList.remove('toolbar-hidden');
+    });
+  }
+})();
+
+renderAll();
+setTimeout(updateCurrentFromViewport, 120);
+</script>
+</body>
+</html>
